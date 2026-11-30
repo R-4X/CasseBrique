@@ -15,6 +15,7 @@ public class MovementPaddle : MonoBehaviour
 
     [Header("Animation")]
     [SerializeField] private Animator _indicationPlayerInput;
+    [SerializeField] private Animator _bouncyBallEffect;
     public Vector2 LastVectorPaddleMovement { get => _lastVectorPaddleMovement; set => _lastVectorPaddleMovement = value; }
     #endregion attributes
 
@@ -45,7 +46,7 @@ public class MovementPaddle : MonoBehaviour
     {
         // tuto : https://www.youtube.com/watch?v=RYG8UExRkhA&t=2649s
         GameManager.Instance.CurrentCombo = 0;
-
+        _bouncyBallEffect.SetTrigger("PlayAnimation");
 
         _audioSourceReference.PlayOneShot(_recupBallSound);
         Ball ball = collision.gameObject.GetComponent<Ball>();

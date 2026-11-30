@@ -69,7 +69,7 @@ public class Brick : MonoBehaviour
                 if (this.Health <= 0)
                 {
                     
-                    Destroy(this.gameObject);
+                    Destroy(this.gameObject, 0.15f);
                 }
                 else
                 {

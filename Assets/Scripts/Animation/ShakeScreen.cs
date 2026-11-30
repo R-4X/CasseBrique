@@ -1,25 +1,28 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
+using UnityEngine.UIElements;
 
-public class Sha : MonoBehaviour
+public class ShackingCamera : MonoBehaviour
 {
     // inspiration : https://www.youtube.com/watch?v=-KjlKXTRAT4
+
+    private static ShackingCamera _instance;
+
+
     [SerializeField] public float _duration = 0.5f; 
     private bool _isShaking = false;
 
-    // Update is called once per frame
-    void Update()
+    public static ShackingCamera Instance { get => _instance; set => _instance = value; }
+    public bool IsShaking { get => _isShaking; set => _isShaking = value; }
+
+    public void Shaking()
     {
-        if (GameManager.Instance.BallLost == true)
-        {
-            if (_isShaking == false)
+            if (IsShaking == false)
             {
                 StartCoroutine(Shake());
-                _isShaking = true;
+                IsShaking = true;
             }
-            
         }
-    }
 
     private IEnumerator Shake()
     {
@@ -31,6 +34,27 @@ public class Sha : MonoBehaviour
             float y = Random.Range(-0.2f, 0.2f);
             transform.position = new Vector3(originalPosition.x + x, originalPosition.y + y, originalPosition.z);
             
+            elapsed += Time.deltaTime;
+            if (elapsed >= _duration)
+            {
+                originalPosition = transform.position;
+            }
+            yield return null;
+        }
+        transform.position = originalPosition;
+    }
+
+
+    private IEnumerator ShakeSuccess()
+    {
+        Vector3 originalPosition = transform.position;
+        float elapsed = 0.0f;
+        while (elapsed < _duration)
+        {
+            float x =  0.2f;
+            float y = 0.1f;
+            transform.position = new Vector3(originalPosition.x + x, originalPosition.y + y, originalPosition.z);
+
             elapsed += Time.deltaTime;
             if (elapsed >= _duration)
             {

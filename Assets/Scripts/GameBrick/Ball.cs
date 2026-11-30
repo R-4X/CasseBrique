@@ -43,6 +43,7 @@ public class Ball : MonoBehaviour
             _canPressSpace = false;
             _lastCombo = -1;
             _isWaitingToReset = false;
+            ShackingCamera.Instance.IsShaking = false;
         }
     }
 

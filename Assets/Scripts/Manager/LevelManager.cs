@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 public class LevelManager : MonoBehaviour
 {
     #region Attributes
-    private static LevelManager instance;
+    private static LevelManager _instance;
 
     // Private values allow to change level  (Need : name scene, Nbr of brick to break to win, state SpriteRenderer od level, Name level string of UI)
     private int _currentLevelIndexUnlock = 1;
@@ -31,7 +31,7 @@ public class LevelManager : MonoBehaviour
 
 
     #region Properties
-    public static LevelManager Instance { get => instance; set => instance = value; }
+    public static LevelManager Instance { get => _instance; set => _instance = value; }
     public int NbrBrickToBreak { get => _nbrBrickToBreak; set => _nbrBrickToBreak = value; }
 
   

@@ -4,7 +4,7 @@ using UnityEngine.Rendering;
 
 public class GameManager : MonoBehaviour
 {
-    private static GameManager instance;
+    private static GameManager _instance;
     private int _curentScore = 0;
     private int _currentLives = 3;
     private string _currentLevel = "TutoLevel";
@@ -15,7 +15,7 @@ public class GameManager : MonoBehaviour
     #region Properties
     public static GameManager Instance
     {
-        get { return instance; }
+        get { return _instance; }
     }
 
     public int CurentScore { get => _curentScore; set => _curentScore = value; }
@@ -29,12 +29,12 @@ public class GameManager : MonoBehaviour
     #region Methods
     void Awake()
     {
-        if (instance != null && instance != this)
+        if (_instance != null && _instance != this)
         {
             Destroy(gameObject); // supprime une instance précédente
         }
 
-        instance = this;
+        _instance = this;
         DontDestroyOnLoad(gameObject); // conserve l'objet entre scènes
     }
 
