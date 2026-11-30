@@ -66,6 +66,7 @@ public class DeathZoneBall: MonoBehaviour
             _lifeAnimator.SetTrigger("PlayAnimation");
             _BackgroundAnimator.SetTrigger("ActiveAnimation");
             _particuleEffect.SetActive(true);
+
             //shaking camera
             ShackingCamera.Instance.Shaking();
 

@@ -16,10 +16,13 @@ public class Brick : MonoBehaviour
     [SerializeField] private Animator _scoreAnimator;
     [SerializeField] private Animator _endAnimator;
     [SerializeField] private Animator _badEndAnimator;
+    [SerializeField] private Animator _exploseAnimation;
     [SerializeField] private GameObject _particuleEffectDestroy;
 
     [Header("sprite")]
     [SerializeField] private SpriteRenderer _spriteRenderer = null;
+    [SerializeField] private SpriteRenderer _spriteRendererDurability = null;
+    [SerializeField] private Sprite[] _stateDurabilitySprite;
     private bool _breakable = true;
 
     [Header("Sound")]
@@ -68,12 +71,13 @@ public class Brick : MonoBehaviour
                 this.Health--;
                 if (this.Health <= 0)
                 {
-                    
-                    Destroy(this.gameObject, 0.15f);
+                    _exploseAnimation.SetTrigger("PlayAnimation");
+                    Destroy(this.gameObject, 0.25f);
                 }
                 else
                 {
-                    this._spriteRenderer.sprite = this._stateSprite[this.Health-1];                                       
+                    this._spriteRenderer.sprite = this._stateSprite[this.Health-1];
+                    _spriteRendererDurability.sprite = _stateDurabilitySprite[this.Health-1];
                 }
             }
 
