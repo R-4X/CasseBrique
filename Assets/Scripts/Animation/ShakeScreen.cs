@@ -17,12 +17,25 @@ public class ShackingCamera : MonoBehaviour
 
     public void Shaking()
     {
-            if (IsShaking == false)
+        Debug.Log("Shaking death");
+        if (IsShaking == false)
             {
-                StartCoroutine(Shake());
+            Debug.Log("Shaking camera");
+            StartCoroutine(Shake());
                 IsShaking = true;
             }
+    }
+
+    void Awake()
+    {
+        if (_instance != null && _instance != this)
+        {
+            Destroy(gameObject); // supprime une instance précédente
         }
+
+        _instance = this;
+        DontDestroyOnLoad(gameObject); // conserve l'objet entre scènes
+    }
 
     private IEnumerator Shake()
     {

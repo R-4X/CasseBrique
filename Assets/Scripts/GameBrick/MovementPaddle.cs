@@ -16,6 +16,8 @@ public class MovementPaddle : MonoBehaviour
     [Header("Animation")]
     [SerializeField] private Animator _indicationPlayerInput;
     [SerializeField] private Animator _bouncyBallEffect;
+    [SerializeField] private Animator _rightMovementEffect;
+    [SerializeField] private Animator _leftMovementEffect;
     public Vector2 LastVectorPaddleMovement { get => _lastVectorPaddleMovement; set => _lastVectorPaddleMovement = value; }
     #endregion attributes
 
@@ -24,15 +26,24 @@ public class MovementPaddle : MonoBehaviour
     private void Movement()
     {
         if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.Q))
-        {   
+        {
+
+            _leftMovementEffect.gameObject.SetActive(true);
+            _leftMovementEffect.SetTrigger("PlayAnimation");
             this.transform.position += Vector3.left * Time.deltaTime * _speedPaddle;
             _indicationPlayerInput.SetTrigger("StopAnimation");
         }
         else if(Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D))
         {
-            
+            _rightMovementEffect.gameObject.SetActive(true);
+            _rightMovementEffect.SetTrigger("PlayAnimation");
             this.transform.position += Time.deltaTime * _speedPaddle *Vector3.right;
             _indicationPlayerInput.SetTrigger("StopAnimation");
+        }
+        else
+        {
+            _rightMovementEffect.gameObject.SetActive(false);
+            _leftMovementEffect.gameObject.SetActive(false);
         }
     }
 
@@ -42,11 +53,18 @@ public class MovementPaddle : MonoBehaviour
         this._rigidbodyPaddle.linearVelocity = Vector2.zero;
     }
 
+    private void StopBouncyEffect()
+    {
+        _bouncyBallEffect.gameObject.SetActive(false);
+    }
     private void OnCollisionEnter2D(Collision2D collision)
     {
         // tuto : https://www.youtube.com/watch?v=RYG8UExRkhA&t=2649s
         GameManager.Instance.CurrentCombo = 0;
+        _bouncyBallEffect.gameObject.SetActive(true);
         _bouncyBallEffect.SetTrigger("PlayAnimation");
+        Invoke("StopBouncyEffect", 1.25f);
+
 
         _audioSourceReference.PlayOneShot(_recupBallSound);
         Ball ball = collision.gameObject.GetComponent<Ball>();
@@ -75,6 +93,7 @@ public class MovementPaddle : MonoBehaviour
     private void Start()
     {
         _indicationPlayerInput.SetTrigger("PlayAnimation");
+        _bouncyBallEffect.gameObject.SetActive(false);
     }
 
     void Update()

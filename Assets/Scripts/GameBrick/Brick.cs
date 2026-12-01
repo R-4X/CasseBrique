@@ -72,7 +72,8 @@ public class Brick : MonoBehaviour
                 if (this.Health <= 0)
                 {
                     _exploseAnimation.SetTrigger("PlayAnimation");
-                    Destroy(this.gameObject, 0.25f);
+                    _spriteRenderer.color = new Color(0,0,0,0);
+                    Destroy(this.gameObject, 0.7f);
                 }
                 else
                 {
