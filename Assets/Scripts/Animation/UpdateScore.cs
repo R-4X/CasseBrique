@@ -11,8 +11,7 @@ public class UpdateScore : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        _scoreText.text = "Score: " + GameManager.Instance.CurentScore.ToString();
-        _lifeText.text = "Lives: " + GameManager.Instance.CurrentLives.ToString();
-
+            _scoreText.text = "Score: " + GameManager.Instance.CurentScore.ToString();
+            _lifeText.text = "Lives: " + GameManager.Instance.CurrentLives.ToString();
     }
 }

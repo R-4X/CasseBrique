@@ -31,7 +31,7 @@ public class Brick : MonoBehaviour
     [SerializeField] private AudioClip _windSound;
     [SerializeField] private AudioSource _audioSourceReference;
 
-    private float _delay = 2.5f;
+    private float _delay = 0.5f;
     private bool _isOver= false;
     #endregion attributs fields
 
@@ -71,6 +71,7 @@ public class Brick : MonoBehaviour
                 this.Health--;
                 if (this.Health <= 0)
                 {
+                    
                     _exploseAnimation.SetTrigger("PlayAnimation");
                     _spriteRenderer.color = new Color(0,0,0,0);
                     Destroy(this.gameObject, 0.7f);
@@ -84,7 +85,10 @@ public class Brick : MonoBehaviour
 
             if (GameManager.Instance.BrickDeathCount >= LevelManager.Instance.NbrBrickToBreak)
             {
-                
+                Debug.Log(GameManager.Instance.BrickDeathCount);
+                Debug.Log(LevelManager.Instance.NbrBrickToBreak);
+
+                Debug.Log("Level Complete");
                 if (LevelManager.Instance.Level1Unlock == false)
                 {
                     LevelManager.Instance.Level1Unlock = true;
@@ -114,20 +118,10 @@ public class Brick : MonoBehaviour
             _endAnimator.gameObject.SetActive(true); 
             _endAnimator.SetTrigger("PlayAnimation"); 
         }
-        StartCoroutine(WaitRealtimeBeforeVictory(_delay));
-    }
-
-    private IEnumerator WaitRealtimeBeforeVictory(float delay)
-    {
-        yield return new WaitForSecondsRealtime(delay);
-        OnStopAnimationEnd();
-    }
-
-    private void OnStopAnimationEnd()
-    {
-        Debug.Log("Victory");
+        LevelManager.Instance.LevelCanLoadLevel = true;
         GameManager.Instance.WonMenu();
     }
+
 
     //LOSE ANIMATION
     private void LoadLoseAnimation()
@@ -150,6 +144,7 @@ public class Brick : MonoBehaviour
     private void OnStopAnimationBadEnd()
     {
         Debug.Log("Lose");
+        LevelManager.Instance.LevelCanLoadLevel = true;
         GameManager.Instance.EndMenu();
     }
     #endregion Method Animation Lose/Victory

@@ -12,7 +12,8 @@ public class DeathZoneBall: MonoBehaviour
 
     [Header("Animation")]
     [SerializeField] private Animator _lifeAnimator;
-    [SerializeField] private Animator _BackgroundAnimator;
+    [SerializeField] private Animator _backgroundAnimator;
+    [SerializeField] private Animator _shakeCamera;
     [SerializeField] private GameObject _particuleEffect;
     private MovementPaddle _movementPaddle;
 
@@ -64,7 +65,8 @@ public class DeathZoneBall: MonoBehaviour
             GameManager.Instance.CurrentLives--;
             _audioSourceReference.PlayOneShot(_loseBallSound);
             _lifeAnimator.SetTrigger("PlayAnimation");
-            _BackgroundAnimator.SetTrigger("ActiveAnimation");
+            //_backgroundAnimator.SetTrigger("ActiveAnimation");
+            _shakeCamera.SetTrigger("IsShaking");
             _particuleEffect.SetActive(true);
 
             //shaking camera

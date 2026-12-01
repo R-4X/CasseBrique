@@ -105,6 +105,7 @@ public class UpdateUISelectionLevel : MonoBehaviour
         if (LevelManager.Instance.LevelCanLoadLevel)
         {
             Debug.Log("Loading level: " + name);
+            GameManager.Instance.ResetGame();
             LevelManager.Instance.LevelCanLoadLevel = false;
             SceneManager.LoadScene(name);
         }

@@ -47,12 +47,10 @@ public class GameManager : MonoBehaviour
 
     public void EndMenu()
     {
-        ResetGame();
         SceneManager.LoadScene("EndGameMenu");
     }
     public void WonMenu()
     {
-        ResetGame();
         SceneManager.LoadScene("WonMenu");
     }
 
@@ -65,7 +63,7 @@ public class GameManager : MonoBehaviour
         _curentScore = 0;
         _currentLives = 3;
         _currentCombo = 0;
-        _brickDeathCount = 30;
+        _brickDeathCount = 0;
     }
 
     public void AddScore()
