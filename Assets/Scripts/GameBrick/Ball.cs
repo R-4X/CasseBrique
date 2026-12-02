@@ -7,10 +7,15 @@ public class Ball : MonoBehaviour
     [SerializeField] private float _speedBall = 300f;
     [SerializeField] private Rigidbody2D _rbBall;
     [SerializeField] private TrailRenderer _trailRenderer;
+    [SerializeField] private GameObject _textCombo;
+
 
     [Header("Animation")]
     [SerializeField] private GameObject _ballNewLife;
     [SerializeField] private Animator  _indicationPlayerInput;
+    [SerializeField] private GameObject  _bigComboAnimator;
+    [SerializeField] private GameObject  _littleComboAnimator;
+
 
     [Header("Sound")]
     [SerializeField] private AudioClip _brickBlockSound;
@@ -92,6 +97,8 @@ public class Ball : MonoBehaviour
     {
         Invoke(nameof(MovementBall),3.5f);
         _audioSourceReference.PlayOneShot(_brickSecondBlockSound);
+        _bigComboAnimator.gameObject.SetActive(false);
+        _littleComboAnimator.gameObject.SetActive(false);
     }
 
     // Update is called once per frame
@@ -129,6 +136,9 @@ public class Ball : MonoBehaviour
                         new GradientAlphaKey(1f, 0.5f)
                     }
                 };
+                GameManager.Instance.ComboMajor = 2;
+                _textCombo.SetActive(true);
+                _littleComboAnimator.gameObject.SetActive(true);
                 _audioSourceReference.PlayOneShot(_brickSecondBlockSound);
                 AddSpeed(50f);
                 Debug.Log(_speedBall);
@@ -150,6 +160,11 @@ public class Ball : MonoBehaviour
                         new GradientAlphaKey(1f, 1f)
                     }
                 };
+
+                GameManager.Instance.ComboMajor = 2;
+                _textCombo.SetActive(true);
+                _bigComboAnimator.gameObject.SetActive(true);
+                _littleComboAnimator.gameObject.SetActive(true);
                 _audioSourceReference.PlayOneShot(_brickMultipleBlockSound);
                 AddSpeed(25f);
 
@@ -172,6 +187,11 @@ public class Ball : MonoBehaviour
                         new GradientAlphaKey(1f, 1f)
                     }
                 };
+
+                GameManager.Instance.ComboMajor = 3;
+                _textCombo.SetActive(true);
+                _bigComboAnimator.gameObject.SetActive(true);
+                _littleComboAnimator.gameObject.SetActive(true);
                 _audioSourceReference.PlayOneShot(_brickSecondBlockSound);
                 AddSpeed(25f);
             }
@@ -191,8 +211,11 @@ public class Ball : MonoBehaviour
                         new GradientAlphaKey(1f, 1f)
                     }
                 };
+
+                GameManager.Instance.ComboMajor = 1;
+                _bigComboAnimator.gameObject.SetActive(false);
+                _littleComboAnimator.gameObject.SetActive(false);
                 _audioSourceReference.PlayOneShot(_brickBlockSound);
-                
             }
         }
     }

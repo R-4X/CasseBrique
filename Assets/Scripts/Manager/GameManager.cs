@@ -7,6 +7,8 @@ public class GameManager : MonoBehaviour
     private static GameManager _instance;
     private int _curentScore = 0;
     private int _currentLives = 3;
+
+    private int _comboMajor = 0;
     private string _currentLevel = "TutoLevel";
     private int _currentCombo = 0;
     private int _brickDeathCount = 0;
@@ -23,6 +25,7 @@ public class GameManager : MonoBehaviour
     public bool BallLost { get => _ballLost; set => _ballLost = value; }
     public int CurrentCombo { get => _currentCombo; set => _currentCombo = value; }
     public int BrickDeathCount { get => _brickDeathCount; set => _brickDeathCount = value; }
+    public int ComboMajor { get => _comboMajor; set => _comboMajor = value; }
     #endregion Properties
 
 
@@ -64,11 +67,12 @@ public class GameManager : MonoBehaviour
         _currentLives = 3;
         _currentCombo = 0;
         _brickDeathCount = 0;
+        BallLost = false;
     }
 
-    public void AddScore()
+    public void AddScore(int score)
     {
-        _curentScore += 100;
+        _curentScore += score * ComboMajor;
     }
 
     public void LoseLife()

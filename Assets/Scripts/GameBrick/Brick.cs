@@ -8,14 +8,13 @@ public class Brick : MonoBehaviour
     #region attributs fields
     [Header("Metrics")]
     [SerializeField] private Sprite[] _stateSprite;
+    [SerializeField] private BoxCollider2D _collider;
     [SerializeField] private int _health = 1;
     [SerializeField] private int _score = 100;
     [SerializeField] private TMPro.TMP_Text _scoreText = null;
 
     [Header("Animation")]
     [SerializeField] private Animator _scoreAnimator;
-    [SerializeField] private Animator _endAnimator;
-    [SerializeField] private Animator _badEndAnimator;
     [SerializeField] private Animator _exploseAnimation;
     [SerializeField] private GameObject _particuleEffectDestroy;
 
@@ -69,9 +68,10 @@ public class Brick : MonoBehaviour
             if (_breakable)
             {
                 this.Health--;
+
                 if (this.Health <= 0)
                 {
-                    
+                    _collider.enabled =false;
                     _exploseAnimation.SetTrigger("PlayAnimation");
                     _spriteRenderer.color = new Color(0,0,0,0);
                     Destroy(this.gameObject, 0.7f);
@@ -88,15 +88,23 @@ public class Brick : MonoBehaviour
                 Debug.Log(GameManager.Instance.BrickDeathCount);
                 Debug.Log(LevelManager.Instance.NbrBrickToBreak);
 
-                Debug.Log("Level Complete");
-                if (LevelManager.Instance.Level1Unlock == false)
+                if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == false && LevelManager.Instance.Level3Unlock == false && LevelManager.Instance.Level3Unlock == false)
                 {
-                    LevelManager.Instance.Level1Unlock = true;
+                    Debug.Log("Level 2 debloc ");
+
+                    LevelManager.Instance.Level2Unlock = true;
                     LoadLevelIndex();
                 }
-                else if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == false)
+                else if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == true && LevelManager.Instance.Level3Unlock == false && LevelManager.Instance.Level3Unlock == false)
                 {
-                    LevelManager.Instance.Level2Unlock = true;
+                    Debug.Log("Level 3 debloc ");
+                    LevelManager.Instance.Level3Unlock = true;
+                    LoadLevelIndex();
+                }
+                else if ((LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == true && LevelManager.Instance.Level3Unlock == true && LevelManager.Instance.Level3Unlock == false))
+                {
+                    Debug.Log("Level 4 debloc ");
+                    LevelManager.Instance.Level4Unlock = true;
                     LoadLevelIndex();
                 }
             }
@@ -113,33 +121,10 @@ public class Brick : MonoBehaviour
     // VICTORY ANIMATION
     private void LoadLevelIndex()
     {
-        if (_endAnimator != null)
-        {
-            _endAnimator.gameObject.SetActive(true); 
-            _endAnimator.SetTrigger("PlayAnimation"); 
-        }
         LevelManager.Instance.LevelCanLoadLevel = true;
         GameManager.Instance.WonMenu();
     }
 
-
-    //LOSE ANIMATION
-    private void LoadLoseAnimation()
-    {
-        if (_badEndAnimator != null)
-        {
-            _badEndAnimator.gameObject.SetActive(true); 
-            _badEndAnimator.SetTrigger("PlayAnimation"); 
-        }
-
-        StartCoroutine(WaitRealtimeBeforeLose(_delay));
-    }
-  
-    private IEnumerator WaitRealtimeBeforeLose(float delay)
-    {
-        yield return new WaitForSecondsRealtime(delay);
-        OnStopAnimationBadEnd();
-    }
 
     private void OnStopAnimationBadEnd()
     {
@@ -150,8 +135,7 @@ public class Brick : MonoBehaviour
     #endregion Method Animation Lose/Victory
     private void AddScore()
     {
-        Debug.Log(_score);
-        GameManager.Instance.CurentScore += _score;
+        GameManager.Instance.AddScore(100);
         _audioSourceReference.PlayOneShot(_scoringSound);
     }        
    
@@ -160,7 +144,6 @@ public class Brick : MonoBehaviour
         if (GameManager.Instance.CurrentLives <= 0)
         {
             _isOver = true; 
-            LoadLoseAnimation();
         }
     }
 }

@@ -18,8 +18,8 @@ public class LevelManager : MonoBehaviour
 
 
     // Bool for eatch level Unlock 
-    private bool[] _levelUnlock = new bool[6] { true, false, false, false, false, false}; // 6 levels for now
-    private bool _level1Unlock = false; 
+    private bool[] _levelUnlock = new bool[6] { true, false, false, false, false, false }; // 6 levels for now
+    private bool _level1Unlock = true;
     private bool _level2Unlock = false;
     private bool _level3Unlock = false;
     private bool _level4Unlock = false;
@@ -34,7 +34,7 @@ public class LevelManager : MonoBehaviour
     public static LevelManager Instance { get => _instance; set => _instance = value; }
     public int NbrBrickToBreak { get => _nbrBrickToBreak; set => _nbrBrickToBreak = value; }
 
-  
+
     #region Bool for each level unlock
     //allow to know what level is unlock  == counter 1 by 1
     public int CurrentLevelIndexUnlock { get => _currentLevelIndexUnlock; set => _currentLevelIndexUnlock = value; }
@@ -55,7 +55,6 @@ public class LevelManager : MonoBehaviour
 
 
 
-    #region Methods
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -67,14 +66,9 @@ public class LevelManager : MonoBehaviour
         DontDestroyOnLoad(gameObject); // conserve l'objet entre scènes
     }
 
-
-    #region Methodes for UI MAJ
-
-
-
-    #endregion Methodes for UI MAJ
-    #endregion Methods
-
-
+    private void Start()
+    {
+        LevelCanLoadLevel = true;
+    }
 
 }

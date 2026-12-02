@@ -55,6 +55,7 @@ MonoBehaviour:
   - {fileID: -13176285, guid: dc7fe0e81718da54b8a8834324df1fbc, type: 3}
   - {fileID: -1388315069, guid: dc7fe0e81718da54b8a8834324df1fbc, type: 3}
   - {fileID: -1388315069, guid: dc7fe0e81718da54b8a8834324df1fbc, type: 3}
+  _collider: {fileID: 5481432395220823950}
   _health: 1
   _score: 100
   _scoreText: {fileID: 0}

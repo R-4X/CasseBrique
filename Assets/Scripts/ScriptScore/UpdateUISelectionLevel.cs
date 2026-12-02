@@ -98,6 +98,12 @@ public class UpdateUISelectionLevel : MonoBehaviour
         }
 
 
+
+    public void VerificationLevelButton()
+    {
+        LevelManager.Instance.LevelCanLoadLevel = false;
+    }
+
     // Allow to references name of level in the button 
     public void UpdateLevelUI(string name)
     {
@@ -114,6 +120,53 @@ public class UpdateUISelectionLevel : MonoBehaviour
             Debug.Log("Level is locked. Cannot load level: " + name);
         }
         
+    }
+
+    public void LoadLevelSummer()
+    {
+        Debug.Log(LevelManager.Instance.LevelCanLoadLevel);
+        Debug.Log(LevelManager.Instance.Level2Unlock);
+        if (LevelManager.Instance.LevelCanLoadLevel = true && LevelManager.Instance.Level2Unlock == true)
+        {
+
+            LevelManager.Instance.LevelCanLoadLevel = false;
+            SceneManager.LoadScene("SummerLevel"); 
+        }
+    }
+
+    public void LoadLevelSpring()
+    {
+        Debug.Log(LevelManager.Instance.LevelCanLoadLevel);
+        Debug.Log(LevelManager.Instance.Level1Unlock);
+        if (LevelManager.Instance.LevelCanLoadLevel = true && LevelManager.Instance.Level1Unlock == true)
+        {
+
+            LevelManager.Instance.LevelCanLoadLevel = false;
+            SceneManager.LoadScene("LevelTuto");
+        }
+    }
+
+    public void LoadLevelFall()
+    {
+        Debug.Log(LevelManager.Instance.LevelCanLoadLevel);
+        Debug.Log(LevelManager.Instance.Level3Unlock);
+        if (LevelManager.Instance.LevelCanLoadLevel = true && LevelManager.Instance.Level3Unlock == true)
+        {
+
+            LevelManager.Instance.LevelCanLoadLevel = false;
+            SceneManager.LoadScene("AutomneLevel");
+        }
+    }
+
+    public void LoadLevelWinter()
+    {
+        Debug.Log(LevelManager.Instance.LevelCanLoadLevel);
+        Debug.Log(LevelManager.Instance.Level4Unlock);
+        if (LevelManager.Instance.LevelCanLoadLevel = true && LevelManager.Instance.Level4Unlock == true)
+        {
+            LevelManager.Instance.LevelCanLoadLevel = false;
+            SceneManager.LoadScene("WinterLevel");
+        }
     }
 
     private void Start()
