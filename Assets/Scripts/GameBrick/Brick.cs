@@ -44,6 +44,7 @@ public class Brick : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Debug.Log(LevelManager.Instance.LevelCanLoadLevel);
         Time.timeScale = 1f;
         if (!_breakable)
         {Debug.LogWarning("Brick is not breakable, please set the breakable property to true.");
@@ -122,16 +123,11 @@ public class Brick : MonoBehaviour
     private void LoadLevelIndex()
     {
         LevelManager.Instance.LevelCanLoadLevel = true;
+        Debug.Log(LevelManager.Instance.LevelCanLoadLevel);
         GameManager.Instance.WonMenu();
     }
 
 
-    private void OnStopAnimationBadEnd()
-    {
-        Debug.Log("Lose");
-        LevelManager.Instance.LevelCanLoadLevel = true;
-        GameManager.Instance.EndMenu();
-    }
     #endregion Method Animation Lose/Victory
     private void AddScore()
     {

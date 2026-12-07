@@ -476,14 +476,7 @@ AnimationClip:
     flags: 0
   m_HasGenericRootTransform: 1
   m_HasMotionFloatCurves: 0
-  m_Events:
-  - time: 0.16666667
-    functionName: PlayLevelSound
-    data: 
-    objectReferenceParameter: {fileID: 0}
-    floatParameter: 0
-    intParameter: 0
-    messageOptions: 0
+  m_Events: []
 --- !u!74 &1395649487966828297
 AnimationClip:
   m_ObjectHideFlags: 0
@@ -1094,7 +1087,7 @@ AnimationClip:
   m_HasMotionFloatCurves: 0
   m_Events:
   - time: 0.16666667
-    functionName: 
+    functionName: HoverButoon
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

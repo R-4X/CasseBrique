@@ -63,10 +63,13 @@ public class GameManager : MonoBehaviour
     // public for other method of Menu Script 
     public void ResetGame()
     {
-        _curentScore = 0;
-        _currentLives = 3;
-        _currentCombo = 0;
-        _brickDeathCount = 0;
+
+        Debug.Log(LevelManager.Instance.LevelCanLoadLevel);
+        CurentScore = 0;
+        CurrentLives = 3;
+        CurrentCombo = 0;
+        BrickDeathCount = 0;
+        ComboMajor = 0;
         BallLost = false;
     }
 
