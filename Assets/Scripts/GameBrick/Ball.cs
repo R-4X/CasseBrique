@@ -48,7 +48,7 @@ public class Ball : MonoBehaviour
             _canPressSpace = false;
             _lastCombo = -1;
             _isWaitingToReset = false;
-            ShackingCamera.Instance.IsShaking = false;
+            GameManager.Instance.IsShaking = false;
         }
     }
 
@@ -82,7 +82,6 @@ public class Ball : MonoBehaviour
             // Note : On ajuste le ratio de la vélocité si votre jeu utilise des forces élevées, 
             // ou vous pouvez appliquer une force directionnelle.
         }
-        Debug.Log("Speed ball updated to: " + _speedBall);
     }
 
     private IEnumerator ResetBallRoutine()
@@ -111,9 +110,15 @@ public class Ball : MonoBehaviour
             _speedBall = 300f;
         }
 
+
         if (_canPressSpace)
         {
             ResetBall();
+        }
+
+        if (_speedBall <= 250f)
+        {
+            _speedBall = 280f;
         }
 
         int currentCombo = GameManager.Instance.CurrentCombo;
@@ -141,7 +146,6 @@ public class Ball : MonoBehaviour
                 _littleComboAnimator.gameObject.SetActive(true);
                 _audioSourceReference.PlayOneShot(_brickSecondBlockSound);
                 AddSpeed(50f);
-                Debug.Log(_speedBall);
             }
             else if (currentCombo >= 5 && currentCombo < 8)
             {

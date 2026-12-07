@@ -12,6 +12,11 @@ public class UpdateUISelectionLevel : MonoBehaviour
     [SerializeField] private Button[] _imageSpriteLevel;
     [SerializeField] private TMPro.TMP_Text[] _textLevel;
 
+    [Header ("Animation")]
+    [SerializeField] private GameObject _animationWinter;
+    [SerializeField] private GameObject _animationAutumn;
+    [SerializeField] private GameObject _animationSummer;
+
 
 
 
@@ -19,34 +24,29 @@ public class UpdateUISelectionLevel : MonoBehaviour
     private void UpdateUI()
     {
         Debug.Log("Level1Unlock: " + LevelManager.Instance.Level1Unlock);
-        if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == false && LevelManager.Instance.Level3Unlock == false && LevelManager.Instance.Level4Unlock == false && LevelManager.Instance.Level5Unlock == false && LevelManager.Instance.Level6Unlock == false)   //LevelManager.Instance.LevelUnlock[1]
+        if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == false && LevelManager.Instance.Level3Unlock == false && LevelManager.Instance.Level4Unlock == false)
         {
             _textLevel[0].text = _nameTextLevel[0].ToString();
             _imageSpriteLevel[0].image.sprite = _spritesLevel[0];
             LevelManager.Instance.LevelCanLoadLevel = true;
+            _animationWinter.SetActive(false);
+            _animationAutumn.SetActive(false);
+            _animationSummer.SetActive(false);
         }
 
-        else if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == true && LevelManager.Instance.Level3Unlock == false && LevelManager.Instance.Level4Unlock == false && LevelManager.Instance.Level5Unlock == false && LevelManager.Instance.Level6Unlock == false)  //LevelManager.Instance.LevelUnlock[2]
-        {
-            _textLevel[0].text = _nameTextLevel[0].ToString();
-            _imageSpriteLevel[0].image.sprite = _spritesLevel[0];
-            _textLevel[1].text = _nameTextLevel[1].ToString();
-            _imageSpriteLevel[1].image.sprite = _spritesLevel[1];
-            LevelManager.Instance.LevelCanLoadLevel = true;
-        }
-
-        else if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == true && LevelManager.Instance.Level3Unlock == true && LevelManager.Instance.Level4Unlock == false && LevelManager.Instance.Level5Unlock == false && LevelManager.Instance.Level6Unlock == false)
+        else if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == true && LevelManager.Instance.Level3Unlock == false && LevelManager.Instance.Level4Unlock == false)
         {
             _textLevel[0].text = _nameTextLevel[0].ToString();
             _imageSpriteLevel[0].image.sprite = _spritesLevel[0];
             _textLevel[1].text = _nameTextLevel[1].ToString();
             _imageSpriteLevel[1].image.sprite = _spritesLevel[1];
-            _textLevel[2].text = _nameTextLevel[2].ToString();
-            _imageSpriteLevel[2].image.sprite = _spritesLevel[2];
             LevelManager.Instance.LevelCanLoadLevel = true;
+            _animationWinter.SetActive(false);
+            _animationAutumn.SetActive(false);
+            _animationSummer.SetActive(true);
         }
 
-        else if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == true && LevelManager.Instance.Level3Unlock == true && LevelManager.Instance.Level4Unlock == true && LevelManager.Instance.Level5Unlock == false && LevelManager.Instance.Level6Unlock == false)
+        else if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == true && LevelManager.Instance.Level3Unlock == true && LevelManager.Instance.Level4Unlock == false)
         {
             _textLevel[0].text = _nameTextLevel[0].ToString();
             _imageSpriteLevel[0].image.sprite = _spritesLevel[0];
@@ -54,13 +54,12 @@ public class UpdateUISelectionLevel : MonoBehaviour
             _imageSpriteLevel[1].image.sprite = _spritesLevel[1];
             _textLevel[2].text = _nameTextLevel[2].ToString();
             _imageSpriteLevel[2].image.sprite = _spritesLevel[2];
-            _textLevel[3].text = _nameTextLevel[3].ToString();
-            _imageSpriteLevel[3].image.sprite = _spritesLevel[3];
-
             LevelManager.Instance.LevelCanLoadLevel = true;
+            _animationWinter.SetActive(false);
+            _animationAutumn.SetActive(true);
         }
 
-        else if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == true && LevelManager.Instance.Level3Unlock == true && LevelManager.Instance.Level4Unlock == true && LevelManager.Instance.Level5Unlock == false && LevelManager.Instance.Level6Unlock == false)
+        else if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == true && LevelManager.Instance.Level3Unlock == true && LevelManager.Instance.Level4Unlock == true)
         {
             _textLevel[0].text = _nameTextLevel[0].ToString();
             _imageSpriteLevel[0].image.sprite = _spritesLevel[0];
@@ -70,27 +69,11 @@ public class UpdateUISelectionLevel : MonoBehaviour
             _imageSpriteLevel[2].image.sprite = _spritesLevel[2];
             _textLevel[3].text = _nameTextLevel[3].ToString();
             _imageSpriteLevel[3].image.sprite = _spritesLevel[3];
-            _textLevel[4].text = _nameTextLevel[4].ToString();
-            _imageSpriteLevel[4].image.sprite = _spritesLevel[4];
 
             LevelManager.Instance.LevelCanLoadLevel = true;
+            _animationWinter.SetActive(true);
         }
-        else if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == true && LevelManager.Instance.Level3Unlock == true && LevelManager.Instance.Level4Unlock == true && LevelManager.Instance.Level5Unlock == true && LevelManager.Instance.Level6Unlock == false)
-        {
-            _textLevel[0].text = _nameTextLevel[0].ToString();
-            _imageSpriteLevel[0].image.sprite = _spritesLevel[0];
-            _textLevel[1].text = _nameTextLevel[1].ToString();
-            _imageSpriteLevel[1].image.sprite = _spritesLevel[1];
-            _textLevel[2].text = _nameTextLevel[2].ToString();
-            _imageSpriteLevel[2].image.sprite = _spritesLevel[2];
-            _textLevel[3].text = _nameTextLevel[3].ToString();
-            _imageSpriteLevel[3].image.sprite = _spritesLevel[3];
-            _textLevel[4].text = _nameTextLevel[4].ToString();
-            _imageSpriteLevel[4].image.sprite = _spritesLevel[4];
-            _textLevel[5].text = _nameTextLevel[5].ToString();
-            _imageSpriteLevel[5].image.sprite = _spritesLevel[5];
-            LevelManager.Instance.LevelCanLoadLevel = true;
-        }
+
         else if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == true && LevelManager.Instance.Level3Unlock == true && LevelManager.Instance.Level4Unlock == true && LevelManager.Instance.Level5Unlock == true && LevelManager.Instance.Level6Unlock == false)
         {
             Debug.Log("All levels unlocked");
@@ -126,7 +109,7 @@ public class UpdateUISelectionLevel : MonoBehaviour
     {
         Debug.Log(LevelManager.Instance.LevelCanLoadLevel);
         Debug.Log(LevelManager.Instance.Level2Unlock);
-        if (LevelManager.Instance.LevelCanLoadLevel = true && LevelManager.Instance.Level2Unlock == true)
+        if (LevelManager.Instance.LevelCanLoadLevel == true && LevelManager.Instance.Level2Unlock == true)
         {
             GameManager.Instance.ResetGame();
             LevelManager.Instance.LevelCanLoadLevel = false;
@@ -140,7 +123,7 @@ public class UpdateUISelectionLevel : MonoBehaviour
     {
         Debug.Log(LevelManager.Instance.LevelCanLoadLevel);
         Debug.Log(LevelManager.Instance.Level1Unlock);
-        if (LevelManager.Instance.LevelCanLoadLevel = true && LevelManager.Instance.Level1Unlock == true)
+        if (LevelManager.Instance.LevelCanLoadLevel == true && LevelManager.Instance.Level1Unlock == true)
         {
             GameManager.Instance.ResetGame();
             LevelManager.Instance.LevelCanLoadLevel = false;
@@ -154,7 +137,7 @@ public class UpdateUISelectionLevel : MonoBehaviour
     {
         Debug.Log(LevelManager.Instance.LevelCanLoadLevel);
         Debug.Log(LevelManager.Instance.Level3Unlock);
-        if (LevelManager.Instance.LevelCanLoadLevel = true && LevelManager.Instance.Level3Unlock == true)
+        if (LevelManager.Instance.LevelCanLoadLevel == true && LevelManager.Instance.Level3Unlock == true)
         {
             GameManager.Instance.ResetGame();
             LevelManager.Instance.LevelCanLoadLevel = false;
@@ -168,7 +151,7 @@ public class UpdateUISelectionLevel : MonoBehaviour
     {
         Debug.Log(LevelManager.Instance.LevelCanLoadLevel);
         Debug.Log(LevelManager.Instance.Level4Unlock);
-        if (LevelManager.Instance.LevelCanLoadLevel = true && LevelManager.Instance.Level4Unlock == true)
+        if (LevelManager.Instance.LevelCanLoadLevel == true && LevelManager.Instance.Level4Unlock == true)
         {
             GameManager.Instance.ResetGame();
             LevelManager.Instance.LevelCanLoadLevel = false;
@@ -181,6 +164,7 @@ public class UpdateUISelectionLevel : MonoBehaviour
     private void Start()
     {
         UpdateUI();
+       
     }
     private void Update()
     {

@@ -9,33 +9,18 @@ public class ShackingCamera : MonoBehaviour
     private static ShackingCamera _instance;
 
 
-    [SerializeField] public float _duration = 0.5f; 
-    private bool _isShaking = false;
+    [SerializeField] public float _duration = 0.5f;
 
-    public static ShackingCamera Instance { get => _instance; set => _instance = value; }
-    public bool IsShaking { get => _isShaking; set => _isShaking = value; }
 
-    public void Shaking()
+    private void Update()
     {
-        Debug.Log("Shaking death");
-        if (IsShaking == false)
-            {
-            Debug.Log("Shaking camera");
-            StartCoroutine(Shake());
-                IsShaking = true;
-            }
-    }
-
-    void Awake()
-    {
-        if (_instance != null && _instance != this)
+        if (GameManager.Instance.IsShaking == false)
         {
-            Destroy(gameObject); // supprime une instance précédente
+            StartCoroutine(Shake());
+            GameManager.Instance.IsShaking = true;
         }
-
-        _instance = this;
-        DontDestroyOnLoad(gameObject); // conserve l'objet entre scènes
     }
+
 
     private IEnumerator Shake()
     {

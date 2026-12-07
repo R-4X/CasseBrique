@@ -24,6 +24,20 @@ public class MovementPaddle : MonoBehaviour
 
 
     #region Methods
+    // Vérification of composants 
+    private void Awake()
+    {
+        if (_rigidbodyPaddle == null)
+        {
+            _rigidbodyPaddle = GetComponent<Rigidbody2D>();
+        }
+
+        if (_audioSourceReference == null)
+        {
+            _audioSourceReference = GetComponent<AudioSource>();
+        }
+    }
+
     private void Movement()
     {
         if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.Q))
@@ -99,11 +113,19 @@ public class MovementPaddle : MonoBehaviour
 
     private void Start()
     {
-        _indicationPlayerInput.SetTrigger("PlayAnimation");
-        _bouncyBallEffect.gameObject.SetActive(false);
-    }
+        // verifications of compossant for the singleton camera shake for other levels
+        if (_indicationPlayerInput != null)
+        {
+            _indicationPlayerInput.SetTrigger("PlayAnimation");
+        }
 
-    void Update()
+        if (_bouncyBallEffect != null)
+        {
+            _bouncyBallEffect.gameObject.SetActive(false);
+        }
+    }
+  
+        void Update()
     {
         Movement();
         if (GameManager.Instance.BallLost == true)

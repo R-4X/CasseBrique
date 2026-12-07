@@ -9,10 +9,10 @@ public class GameManager : MonoBehaviour
     private int _currentLives = 3;
 
     private int _comboMajor = 0;
-    private string _currentLevel = "TutoLevel";
     private int _currentCombo = 0;
     private int _brickDeathCount = 0;
     private bool _ballLost = false;
+    private bool _isShaking = false;
 
     #region Properties
     public static GameManager Instance
@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
         get { return _instance; }
     }
 
+    public bool IsShaking { get => _isShaking; set => _isShaking = value; }
     public int CurentScore { get => _curentScore; set => _curentScore = value; }
     public int CurrentLives { get => _currentLives; set => _currentLives = value; }
     public bool BallLost { get => _ballLost; set => _ballLost = value; }
@@ -38,7 +39,7 @@ public class GameManager : MonoBehaviour
         }
 
         _instance = this;
-        DontDestroyOnLoad(gameObject); // conserve l'objet entre scènes
+        DontDestroyOnLoad(gameObject);
     }
 
     private void Start()
@@ -46,6 +47,18 @@ public class GameManager : MonoBehaviour
         BrickDeathCount = 0;
     }
 
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            WonMenu();
+            LevelManager.Instance.LevelCanLoadLevel = true;
+            LevelManager.Instance.CurrentLevelIndexUnlock = 1; // Reset the current level index unlock to 1
+            LevelManager.Instance.CurrentLevelIndexUnlock = 2; // Reset the current level index unlock to 1
+            LevelManager.Instance.CurrentLevelIndexUnlock = 3; // Reset the current level index unlock to 1
+        }
+    }
+    
     #region Menu
 
     public void EndMenu()
@@ -63,13 +76,11 @@ public class GameManager : MonoBehaviour
     // public for other method of Menu Script 
     public void ResetGame()
     {
-
-        Debug.Log(LevelManager.Instance.LevelCanLoadLevel);
         CurentScore = 0;
         CurrentLives = 3;
-        CurrentCombo = 0;
+        CurrentCombo = 1;
         BrickDeathCount = 0;
-        ComboMajor = 0;
+        ComboMajor = 1;
         BallLost = false;
     }
 
@@ -80,7 +91,7 @@ public class GameManager : MonoBehaviour
 
     public void LoseLife()
     {
-        _currentLives--;
+        CurrentLives--;
     }
     #endregion Methods
 }

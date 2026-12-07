@@ -38,19 +38,13 @@ public class DeathZoneBall: MonoBehaviour
             _timer = 0f;
             _newBallSpawned = false;
             GameManager.Instance.BallLost = false;
-            print("New ball !");
         }
         else
         {
-            print("Waiting to spawn new ball...");
             _timer += Time.deltaTime;
         }
     }
 
-    private void SpawnNewBall()
-    {
-        Instantiate(_prefabBall, _ballInitialPosition.position, Quaternion.identity, _ballInitialPosition.transform);
-    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -65,18 +59,17 @@ public class DeathZoneBall: MonoBehaviour
             GameManager.Instance.CurrentLives--;
             _audioSourceReference.PlayOneShot(_loseBallSound);
             _lifeAnimator.SetTrigger("PlayAnimation");
-            //_backgroundAnimator.SetTrigger("ActiveAnimation");
             _shakeCamera.SetTrigger("IsShaking");
             _particuleEffect.SetActive(true);
 
             //shaking camera
-            ShackingCamera.Instance.Shaking();
+            GameManager.Instance.IsShaking = false;
 
             Invoke(nameof(DisableParticuleEffect), 3.5f);
 
             if (GameManager.Instance.CurrentLives <= 0)
             {
-                //UnityEngine.SceneManagement.SceneManager.LoadScene("EndGameMenu");
+                UnityEngine.SceneManagement.SceneManager.LoadScene("EndGameMenu");
             }
 
             else
@@ -99,9 +92,8 @@ public class DeathZoneBall: MonoBehaviour
             if (_newBallSpawned == true)
             {
                 DelayToSpawnNewBall();
-                
             }
         
         }
     #endregion Methods
-        }
+ }

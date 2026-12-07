@@ -302,8 +302,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2001253578}
         m_TargetAssemblyTypeName: UpdateUISelectionLevel, Assembly-CSharp
-        m_MethodName: UpdateLevelUI
-        m_Mode: 5
+        m_MethodName: LoadLevelFall
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -365,7 +365,7 @@ GameObject:
   - component: {fileID: 102681713}
   - component: {fileID: 102681712}
   m_Layer: 0
-  m_Name: RondcoloWinter
+  m_Name: RondcolorWinter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -771,6 +771,9 @@ MonoBehaviour:
   - {fileID: 745176288}
   - {fileID: 0}
   - {fileID: 0}
+  _animationWinter: {fileID: 102681710}
+  _animationAutumn: {fileID: 1168190557}
+  _animationSummer: {fileID: 1197120198}
 --- !u!82 &105094986
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3812,8 +3815,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2001253578}
         m_TargetAssemblyTypeName: UpdateUISelectionLevel, Assembly-CSharp
-        m_MethodName: UpdateLevelUI
-        m_Mode: 5
+        m_MethodName: LoadLevelWinter
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -5951,7 +5954,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2001253574}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 063cd7d2abf748744a965a705a019220, type: 3}
   m_Name: 
@@ -5980,6 +5983,9 @@ MonoBehaviour:
   - {fileID: 510385890}
   - {fileID: 2100803357}
   - {fileID: 745176288}
+  _animationWinter: {fileID: 102681710}
+  _animationAutumn: {fileID: 1168190557}
+  _animationSummer: {fileID: 1197120198}
 --- !u!114 &2001253579
 MonoBehaviour:
   m_ObjectHideFlags: 0

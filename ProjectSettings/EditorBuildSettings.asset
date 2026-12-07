@@ -29,6 +29,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Levels/AutomneLevel.unity
     guid: cb9817dbc9476a4478b43bcf65997186
+  - enabled: 1
+    path: Assets/Scenes/Levels/WinterLevel.unity
+    guid: 00480383f2937e746a75be370dfa9c4d
   - enabled: 0
     path: Assets/Scenes/Levels/c.unity
     guid: e74c0dd3ce364724eb7d5905ac22496a

@@ -89,22 +89,18 @@ public class Brick : MonoBehaviour
                 Debug.Log(GameManager.Instance.BrickDeathCount);
                 Debug.Log(LevelManager.Instance.NbrBrickToBreak);
 
-                if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == false && LevelManager.Instance.Level3Unlock == false && LevelManager.Instance.Level3Unlock == false)
+                if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == false && LevelManager.Instance.Level3Unlock == false && LevelManager.Instance.Level4Unlock == false)
                 {
-                    Debug.Log("Level 2 debloc ");
-
                     LevelManager.Instance.Level2Unlock = true;
                     LoadLevelIndex();
                 }
-                else if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == true && LevelManager.Instance.Level3Unlock == false && LevelManager.Instance.Level3Unlock == false)
+                else if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == true && LevelManager.Instance.Level3Unlock == false && LevelManager.Instance.Level4Unlock == false)
                 {
-                    Debug.Log("Level 3 debloc ");
                     LevelManager.Instance.Level3Unlock = true;
                     LoadLevelIndex();
                 }
-                else if ((LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == true && LevelManager.Instance.Level3Unlock == true && LevelManager.Instance.Level3Unlock == false))
+                else if ((LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == true && LevelManager.Instance.Level3Unlock == true && LevelManager.Instance.Level4Unlock == false))
                 {
-                    Debug.Log("Level 4 debloc ");
                     LevelManager.Instance.Level4Unlock = true;
                     LoadLevelIndex();
                 }
@@ -123,7 +119,6 @@ public class Brick : MonoBehaviour
     private void LoadLevelIndex()
     {
         LevelManager.Instance.LevelCanLoadLevel = true;
-        Debug.Log(LevelManager.Instance.LevelCanLoadLevel);
         GameManager.Instance.WonMenu();
     }
 
