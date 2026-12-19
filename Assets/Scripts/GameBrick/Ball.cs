@@ -107,6 +107,8 @@ public class Ball : MonoBehaviour
         if (GameManager.Instance.BallLost ==true && !_isWaitingToReset)
         {
             StartCoroutine(ResetBallRoutine());
+
+            Time.timeScale = 1f;
             _speedBall = 300f;
         }
 

@@ -26,6 +26,7 @@ public class Brick : MonoBehaviour
 
     [Header("Sound")]
     [SerializeField] private AudioClip _scoringSound;
+    [SerializeField] private AudioClip _lightingSound;
     [SerializeField] private AudioClip _starSound;
     [SerializeField] private AudioClip _windSound;
     [SerializeField] private AudioSource _audioSourceReference;
@@ -72,6 +73,7 @@ public class Brick : MonoBehaviour
 
                 if (this.Health <= 0)
                 {
+                    _audioSourceReference.PlayOneShot(_lightingSound);
                     _collider.enabled =false;
                     _exploseAnimation.SetTrigger("PlayAnimation");
                     _spriteRenderer.color = new Color(0,0,0,0);

@@ -19,6 +19,7 @@ public class DeathZoneBall: MonoBehaviour
 
     [Header("Sound")]
     [SerializeField] private AudioClip _loseBallSound;
+    [SerializeField] private AudioClip _shakingSound;
     [SerializeField] private AudioSource _audioSourceReference;
     #endregion serialized fields
 
@@ -60,6 +61,8 @@ public class DeathZoneBall: MonoBehaviour
             _audioSourceReference.PlayOneShot(_loseBallSound);
             _lifeAnimator.SetTrigger("PlayAnimation");
             _shakeCamera.SetTrigger("IsShaking");
+            _audioSourceReference.PlayOneShot(_shakingSound,1f);
+            Time.timeScale = 0.5f;
             _particuleEffect.SetActive(true);
 
             //shaking camera

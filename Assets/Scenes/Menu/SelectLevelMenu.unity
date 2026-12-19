@@ -1101,7 +1101,7 @@ GameObject:
   - component: {fileID: 241526537}
   - component: {fileID: 241526536}
   m_Layer: 0
-  m_Name: NameSprint
+  m_Name: NameSpring
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1146,7 +1146,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Sprint
+  m_text: 'Spring
 
 '
   m_isRightToLeft: 0
@@ -1450,7 +1450,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Sprint
+  m_text: '?????
 
 '
   m_isRightToLeft: 0
@@ -1548,7 +1548,7 @@ GameObject:
   - component: {fileID: 559404832}
   - component: {fileID: 559404833}
   m_Layer: 0
-  m_Name: LevelSprint
+  m_Name: LevelSpring
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2321,7 +2321,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Sprint
+  m_text: '?????
 
 '
   m_isRightToLeft: 0
@@ -4274,7 +4274,7 @@ GameObject:
   - component: {fileID: 1495580594}
   - component: {fileID: 1495580593}
   m_Layer: 0
-  m_Name: Im_Sprint
+  m_Name: Im_Spring
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4941,7 +4941,7 @@ GameObject:
   - component: {fileID: 1748305339}
   - component: {fileID: 1748305338}
   m_Layer: 0
-  m_Name: RondcolorSprint
+  m_Name: RondColorSpring
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6599,7 +6599,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Sprint
+  m_text: '???????
 
 '
   m_isRightToLeft: 0

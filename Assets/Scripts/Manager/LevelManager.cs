@@ -1,7 +1,5 @@
-using Microsoft.Unity.VisualStudio.Editor;
 using System;
 using Unity.VisualScripting;
-using UnityEditor.U2D;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
