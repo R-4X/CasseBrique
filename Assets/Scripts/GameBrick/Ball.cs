@@ -3,8 +3,9 @@ using UnityEngine;
 
 public class Ball : MonoBehaviour
 {
+    #region properties fields
     [Header("Metrics Ball")]
-    [SerializeField] private float _speedBall = 300f;
+    [SerializeField] private float _speedBall = Mathf.Clamp(300f, 259f, 305f);
     [SerializeField] private Rigidbody2D _rbBall;
     [SerializeField] private TrailRenderer _trailRenderer;
     [SerializeField] private GameObject _textCombo;
@@ -28,6 +29,10 @@ public class Ball : MonoBehaviour
     private bool _isWaitingToReset = false;
     private bool _canPressSpace = false;
     private int _lastCombo = -1;
+    #endregion properties fields
+
+    #region Methods
+    #region movements and reset ball
     private void ResetBall()
     {
         _indicationPlayerInput.SetTrigger("PlayAnimation");
@@ -75,7 +80,7 @@ public class Ball : MonoBehaviour
     private void AddSpeed(float speedAdd)
     {
         _speedBall += speedAdd;
-        _speedBall = Mathf.Clamp(_speedBall, 0f, 303f);
+        _speedBall = Mathf.Clamp(_speedBall, 250f, 303f);
         if (RbBall.linearVelocity != Vector2.zero)
         {
             RbBall.linearVelocity = RbBall.linearVelocity.normalized * (_speedBall * 0.03f);
@@ -90,6 +95,8 @@ public class Ball : MonoBehaviour
         yield return new WaitForSeconds(2f);
         _canPressSpace = true;
     }
+    #endregion movements and reset ball
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -100,6 +107,7 @@ public class Ball : MonoBehaviour
         _littleComboAnimator.gameObject.SetActive(false);
     }
 
+    #region Feedback
     // Update is called once per frame
     void Update()
     {
@@ -121,6 +129,7 @@ public class Ball : MonoBehaviour
         if (_speedBall <= 250f)
         {
             _speedBall = 280f;
+            RbBall.linearVelocity = RbBall.linearVelocity.normalized * (_speedBall * 0.03f);
         }
 
         int currentCombo = GameManager.Instance.CurrentCombo;
@@ -225,4 +234,6 @@ public class Ball : MonoBehaviour
             }
         }
     }
+    #endregion Feedback
+    #endregion Methods
 }

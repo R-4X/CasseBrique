@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     private int _currentCombo = 0;
     private int _brickDeathCount = 0;
     private bool _ballLost = false;
+
     private bool _isShaking = false;
 
     #region Properties

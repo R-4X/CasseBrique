@@ -27,12 +27,11 @@ public class Brick : MonoBehaviour
     [Header("Sound")]
     [SerializeField] private AudioClip _scoringSound;
     [SerializeField] private AudioClip _lightingSound;
-    [SerializeField] private AudioClip _starSound;
-    [SerializeField] private AudioClip _windSound;
     [SerializeField] private AudioSource _audioSourceReference;
 
-    private float _delay = 0.5f;
-    private bool _isOver= false;
+    private float _duration = 0.6f;
+    private bool _isOver = false;
+    private bool _isFinished = false;
     #endregion attributs fields
 
 
@@ -42,16 +41,32 @@ public class Brick : MonoBehaviour
     #endregion properties fields
 
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Debug.Log(LevelManager.Instance.LevelCanLoadLevel);
         Time.timeScale = 1f;
-        if (!_breakable)
-        {Debug.LogWarning("Brick is not breakable, please set the breakable property to true.");
-            
-        }
     }
+
+    private IEnumerator Shake()
+    {
+        Vector3 originalPosition = transform.position;
+        float elapsed = 0.0f;
+        while (elapsed < _duration)
+        {
+            float x = Random.Range(-0.1f, 0.1f);
+            float y = Random.Range(-0.1f, 0.1f);
+            transform.position = new Vector3(originalPosition.x + x, originalPosition.y + y, originalPosition.z);
+
+            elapsed += Time.deltaTime;
+            if (elapsed >= _duration)
+            {
+                originalPosition = transform.position;
+            }
+            yield return null;
+        }
+        transform.position = originalPosition;
+    }
+
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -68,21 +83,23 @@ public class Brick : MonoBehaviour
             _scoreAnimator.SetTrigger("PlayAnimation");
 
             if (_breakable)
-            {
+            {   
                 this.Health--;
+                StartCoroutine(Shake());
 
                 if (this.Health <= 0)
                 {
                     _audioSourceReference.PlayOneShot(_lightingSound);
-                    _collider.enabled =false;
+                    _collider.enabled = false;
                     _exploseAnimation.SetTrigger("PlayAnimation");
-                    _spriteRenderer.color = new Color(0,0,0,0);
-                    Destroy(this.gameObject, 0.7f);
+                    _spriteRendererDurability.color = new Color(0, 0, 0, 0);
+                    _spriteRenderer.color = new Color(0, 0, 0, 0);
+                    Destroy(this.gameObject, 0.5f);
                 }
                 else
                 {
-                    this._spriteRenderer.sprite = this._stateSprite[this.Health-1];
-                    _spriteRendererDurability.sprite = _stateDurabilitySprite[this.Health-1];
+                    this._spriteRenderer.sprite = this._stateSprite[this.Health - 1];
+                    _spriteRendererDurability.sprite = _stateDurabilitySprite[this.Health - 1];
                 }
             }
 
@@ -108,13 +125,11 @@ public class Brick : MonoBehaviour
                 }
             }
         }
-    }
+    } 
 
     private void DisableParticuleEffect()
     {
         _particuleEffectDestroy.SetActive(false);
-        _audioSourceReference.PlayOneShot(_starSound,1.5f);
-        _audioSourceReference.PlayOneShot(_windSound,3f);
     }
     #region Method Animation Lose/Victory
     // VICTORY ANIMATION

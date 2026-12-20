@@ -41,25 +41,4 @@ public class ShackingCamera : MonoBehaviour
         }
         transform.position = originalPosition;
     }
-
-
-    private IEnumerator ShakeSuccess()
-    {
-        Vector3 originalPosition = transform.position;
-        float elapsed = 0.0f;
-        while (elapsed < _duration)
-        {
-            float x =  0.2f;
-            float y = 0.1f;
-            transform.position = new Vector3(originalPosition.x + x, originalPosition.y + y, originalPosition.z);
-
-            elapsed += Time.deltaTime;
-            if (elapsed >= _duration)
-            {
-                originalPosition = transform.position;
-            }
-            yield return null;
-        }
-        transform.position = originalPosition;
-    }
 }

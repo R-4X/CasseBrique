@@ -266,6 +266,10 @@ PrefabInstance:
       value: Brick (4)
       objectReference: {fileID: 0}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 210436598}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _health
       value: 3
       objectReference: {fileID: 0}
@@ -285,6 +289,10 @@ PrefabInstance:
       propertyPath: _endAnimator
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _shakeCamera
+      value: 
+      objectReference: {fileID: 210436605}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _lifeAnimator
       value: 
@@ -396,6 +404,10 @@ PrefabInstance:
       value: Brick (5)
       objectReference: {fileID: 0}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 210436598}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _health
       value: 3
       objectReference: {fileID: 0}
@@ -415,6 +427,10 @@ PrefabInstance:
       propertyPath: _endAnimator
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _shakeCamera
+      value: 
+      objectReference: {fileID: 210436605}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _lifeAnimator
       value: 
@@ -682,7 +698,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -65, y: 16.2}
+  m_AnchoredPosition: {x: -65.6, y: 7.4}
   m_SizeDelta: {x: 97.4262, y: 29.3468}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &162447671
@@ -949,8 +965,8 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
+  m_PlayOnAwake: 0
+  m_Volume: 0.794
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -1046,9 +1062,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59b8da05e3bbf534286f1e554ca99d80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudiosource
-  _creditSound: {fileID: 8300000, guid: c242a485524676c40b41c62419b50ce9, type: 3}
+  _creditSound: {fileID: 8300000, guid: 57f56b4e5e1d9bd409dc14eff623792d, type: 3}
   _playSound: {fileID: 8300000, guid: c242a485524676c40b41c62419b50ce9, type: 3}
-  _quitSound: {fileID: 8300000, guid: c242a485524676c40b41c62419b50ce9, type: 3}
+  _quitSound: {fileID: 8300000, guid: 0eaf2c7153f05e742a565d0c5c6b2f3e, type: 3}
   _hoverSound: {fileID: 8300000, guid: 0eaf2c7153f05e742a565d0c5c6b2f3e, type: 3}
   _audioSourceReference: {fileID: 210436606}
 --- !u!4 &242425309 stripped
@@ -1074,6 +1090,10 @@ PrefabInstance:
       value: Brick (6)
       objectReference: {fileID: 0}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 210436598}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _health
       value: 3
       objectReference: {fileID: 0}
@@ -1093,6 +1113,10 @@ PrefabInstance:
       propertyPath: _endAnimator
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _shakeCamera
+      value: 
+      objectReference: {fileID: 210436605}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _lifeAnimator
       value: 
@@ -1429,13 +1453,13 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: abfc12acfd8dcc143b676828ab392128, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.702
   m_Pitch: 1
   Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 200
+  Priority: 49
   DopplerLevel: 1
   MinDistance: 1
   MaxDistance: 500
@@ -2020,6 +2044,7 @@ GameObject:
   - component: {fileID: 403134143}
   - component: {fileID: 403134144}
   - component: {fileID: 403134145}
+  - component: {fileID: 403134146}
   m_Layer: 5
   m_Name: textScore
   m_TagString: Untagged
@@ -2084,7 +2109,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4294956544
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -2106,7 +2131,7 @@ MonoBehaviour:
   m_fontSizeBase: 15
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 10
+  m_fontSizeMin: 12
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
@@ -2161,6 +2186,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpdateScore
   _scoreText: {fileID: 403134144}
   _lifeText: {fileID: 132612731}
+--- !u!95 &403134146
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 403134141}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: be58e44e1cc71b748b7c8189d1287d66, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -2305,6 +2352,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: 0e3628dfe738bf241a1a8e14e701aeea, type: 3}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 210436598}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _health
       value: 1
       objectReference: {fileID: 0}
@@ -2324,6 +2375,10 @@ PrefabInstance:
       propertyPath: _endAnimator
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _shakeCamera
+      value: 
+      objectReference: {fileID: 210436605}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _lifeAnimator
       value: 
@@ -2442,6 +2497,10 @@ PrefabInstance:
       value: Brick (1)
       objectReference: {fileID: 0}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 210436598}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _health
       value: 3
       objectReference: {fileID: 0}
@@ -2461,6 +2520,10 @@ PrefabInstance:
       propertyPath: _endAnimator
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _shakeCamera
+      value: 
+      objectReference: {fileID: 210436605}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _lifeAnimator
       value: 
@@ -2571,6 +2634,10 @@ PrefabInstance:
       value: Brick (2)
       objectReference: {fileID: 0}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 210436598}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _health
       value: 3
       objectReference: {fileID: 0}
@@ -2590,6 +2657,10 @@ PrefabInstance:
       propertyPath: _endAnimator
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _shakeCamera
+      value: 
+      objectReference: {fileID: 210436605}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _lifeAnimator
       value: 
@@ -3122,6 +3193,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: 0e3628dfe738bf241a1a8e14e701aeea, type: 3}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 210436598}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _health
       value: 1
       objectReference: {fileID: 0}
@@ -3141,6 +3216,10 @@ PrefabInstance:
       propertyPath: _endAnimator
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _shakeCamera
+      value: 
+      objectReference: {fileID: 210436605}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _lifeAnimator
       value: 
@@ -13160,6 +13239,10 @@ PrefabInstance:
       value: Brick
       objectReference: {fileID: 0}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 210436598}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _health
       value: 3
       objectReference: {fileID: 0}
@@ -13179,6 +13262,10 @@ PrefabInstance:
       propertyPath: _endAnimator
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _shakeCamera
+      value: 
+      objectReference: {fileID: 210436605}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _lifeAnimator
       value: 
@@ -23388,6 +23475,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: 0e3628dfe738bf241a1a8e14e701aeea, type: 3}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 210436598}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _health
       value: 1
       objectReference: {fileID: 0}
@@ -23407,6 +23498,10 @@ PrefabInstance:
       propertyPath: _endAnimator
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _shakeCamera
+      value: 
+      objectReference: {fileID: 210436605}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _lifeAnimator
       value: 
@@ -24153,6 +24248,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: 0e3628dfe738bf241a1a8e14e701aeea, type: 3}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 210436598}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _health
       value: 1
       objectReference: {fileID: 0}
@@ -24172,6 +24271,10 @@ PrefabInstance:
       propertyPath: _endAnimator
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _shakeCamera
+      value: 
+      objectReference: {fileID: 210436605}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _lifeAnimator
       value: 
@@ -29470,6 +29573,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: 0e3628dfe738bf241a1a8e14e701aeea, type: 3}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 210436598}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _health
       value: 1
       objectReference: {fileID: 0}
@@ -29489,6 +29596,10 @@ PrefabInstance:
       propertyPath: _endAnimator
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _shakeCamera
+      value: 
+      objectReference: {fileID: 210436605}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _lifeAnimator
       value: 
@@ -29970,6 +30081,10 @@ PrefabInstance:
       value: Brick (3)
       objectReference: {fileID: 0}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 210436598}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _health
       value: 3
       objectReference: {fileID: 0}
@@ -29989,6 +30104,10 @@ PrefabInstance:
       propertyPath: _endAnimator
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _shakeCamera
+      value: 
+      objectReference: {fileID: 210436605}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _lifeAnimator
       value: 
@@ -30118,7 +30237,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -257, y: 134}
+  m_AnchoredPosition: {x: -195.4, y: 125.79}
   m_SizeDelta: {x: 273.1947, y: 60.2097}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1740996250
@@ -36090,6 +36209,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: 0e3628dfe738bf241a1a8e14e701aeea, type: 3}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 210436598}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _health
       value: 1
       objectReference: {fileID: 0}
@@ -36109,6 +36232,10 @@ PrefabInstance:
       propertyPath: _endAnimator
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _shakeCamera
+      value: 
+      objectReference: {fileID: 210436605}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _lifeAnimator
       value: 
@@ -36759,6 +36886,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: 0e3628dfe738bf241a1a8e14e701aeea, type: 3}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 210436598}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _health
       value: 1
       objectReference: {fileID: 0}
@@ -36778,6 +36909,10 @@ PrefabInstance:
       propertyPath: _endAnimator
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _shakeCamera
+      value: 
+      objectReference: {fileID: 210436605}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _lifeAnimator
       value: 
@@ -41852,6 +41987,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: 0e3628dfe738bf241a1a8e14e701aeea, type: 3}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 210436598}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _health
       value: 1
       objectReference: {fileID: 0}
@@ -41871,6 +42010,10 @@ PrefabInstance:
       propertyPath: _endAnimator
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _shakeCamera
+      value: 
+      objectReference: {fileID: 210436605}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _lifeAnimator
       value: 
@@ -47041,6 +47184,10 @@ PrefabInstance:
       propertyPath: m_Material
       value: 
       objectReference: {fileID: 6200000, guid: 312d4f985a7586443ab61bd48ac1ff5d, type: 2}
+    - target: {fileID: 122016003387426849, guid: cb19a816dc807ea41b6708de52244491, type: 3}
+      propertyPath: Priority
+      value: 194
+      objectReference: {fileID: 0}
     - target: {fileID: 1198336816513964581, guid: cb19a816dc807ea41b6708de52244491, type: 3}
       propertyPath: m_Name
       value: Ball
@@ -47511,6 +47658,10 @@ PrefabInstance:
       value: Bricks
       objectReference: {fileID: 0}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 210436598}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _health
       value: 3
       objectReference: {fileID: 0}
@@ -47530,6 +47681,10 @@ PrefabInstance:
       propertyPath: _endAnimator
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: _shakeCamera
+      value: 
+      objectReference: {fileID: 210436605}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: _lifeAnimator
       value: 
