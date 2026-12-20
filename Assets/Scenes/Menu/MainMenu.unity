@@ -664,7 +664,7 @@ GameObject:
   - component: {fileID: 178378373}
   - component: {fileID: 178378374}
   m_Layer: 0
-  m_Name: ButtonCrerdit
+  m_Name: ButtonCredit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -736,7 +736,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 105094986}
         m_TargetAssemblyTypeName: MenuScript, Assembly-CSharp
-        m_MethodName: ControlLevel
+        m_MethodName: OpenControlLevel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -928,7 +928,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudiosource
   _creditSound: {fileID: 8300000, guid: 93f119834071d7f45b2e0c90ddcdbc36, type: 3}
-  _playSound: {fileID: 8300000, guid: 0e61c9fa932ea5c499cebbfed462d903, type: 3}
+  _levelSound: {fileID: 0}
   _quitSound: {fileID: 8300000, guid: 93f119834071d7f45b2e0c90ddcdbc36, type: 3}
   _hoverSound: {fileID: 8300000, guid: cc1a38726cdd2a446a6494a106435b2a, type: 3}
   _audioSourceReference: {fileID: 585942681}
@@ -1274,7 +1274,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 105094986}
         m_TargetAssemblyTypeName: MenuScript, Assembly-CSharp
-        m_MethodName: GoSelectionLevel
+        m_MethodName: OpenSelectionLevel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1466,7 +1466,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudiosource
   _creditSound: {fileID: 8300000, guid: 39269f00cfef29845b2066c1abae73b5, type: 3}
-  _playSound: {fileID: 8300000, guid: 0e61c9fa932ea5c499cebbfed462d903, type: 3}
+  _levelSound: {fileID: 0}
   _quitSound: {fileID: 8300000, guid: 93f119834071d7f45b2e0c90ddcdbc36, type: 3}
   _hoverSound: {fileID: 8300000, guid: cc1a38726cdd2a446a6494a106435b2a, type: 3}
   _audioSourceReference: {fileID: 585942681}
@@ -2153,7 +2153,7 @@ GameObject:
   - component: {fileID: 585942681}
   - component: {fileID: 585942682}
   m_Layer: 0
-  m_Name: ButtonCrerdit
+  m_Name: ButtonQuit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2417,7 +2417,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudiosource
   _creditSound: {fileID: 8300000, guid: 39269f00cfef29845b2066c1abae73b5, type: 3}
-  _playSound: {fileID: 8300000, guid: 0e61c9fa932ea5c499cebbfed462d903, type: 3}
+  _levelSound: {fileID: 0}
   _quitSound: {fileID: 8300000, guid: 93f119834071d7f45b2e0c90ddcdbc36, type: 3}
   _hoverSound: {fileID: 8300000, guid: cc1a38726cdd2a446a6494a106435b2a, type: 3}
   _audioSourceReference: {fileID: 585942681}
@@ -4217,7 +4217,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScrolingBackground
   _scrollSpeed: 0.1
   _backgroundRenderer: {fileID: 1547510382}
-  _noiceSound: {fileID: 0}
+  _noiseSound: {fileID: 0}
   _audioSourceReference: {fileID: 0}
 --- !u!1 &1554549040
 GameObject:

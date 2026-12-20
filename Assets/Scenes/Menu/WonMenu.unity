@@ -1014,7 +1014,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 105094985}
         m_TargetAssemblyTypeName: MenuScript, Assembly-CSharp
-        m_MethodName: GoSelectionLevel
+        m_MethodName: OpenSelectionLevel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1572,7 +1572,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScrolingBackground
   _scrollSpeed: 0.03
   _backgroundRenderer: {fileID: 966745800}
-  _noiceSound: {fileID: 0}
+  _noiseSound: {fileID: 0}
   _audioSourceReference: {fileID: 0}
 --- !u!4 &966745803
 Transform:
@@ -2646,7 +2646,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 105094985}
         m_TargetAssemblyTypeName: MenuScript, Assembly-CSharp
-        m_MethodName: UpdateLevelUI
+        m_MethodName: OpenSelectionLevel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

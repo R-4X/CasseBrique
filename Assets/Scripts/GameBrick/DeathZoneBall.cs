@@ -11,7 +11,6 @@ public class DeathZoneBall: MonoBehaviour
 
     [Header("Animation")]
     [SerializeField] private Animator _lifeAnimator;
-    [SerializeField] private Animator _backgroundAnimator;
     [SerializeField] private Animator _shakeCamera;
     [SerializeField] private GameObject _particleEffect;
     private MovementPaddle _movementPaddle;

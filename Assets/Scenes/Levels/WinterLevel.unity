@@ -1041,7 +1041,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudiosource
   _creditSound: {fileID: 8300000, guid: b44a8be7333047b43b49abe46b88a87f, type: 3}
-  _playSound: {fileID: 8300000, guid: b44a8be7333047b43b49abe46b88a87f, type: 3}
+  _levelSound: {fileID: 8300000, guid: c242a485524676c40b41c62419b50ce9, type: 3}
   _quitSound: {fileID: 8300000, guid: b44a8be7333047b43b49abe46b88a87f, type: 3}
   _hoverSound: {fileID: 8300000, guid: 0eaf2c7153f05e742a565d0c5c6b2f3e, type: 3}
   _audioSourceReference: {fileID: 210436606}
@@ -1058,7 +1058,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudiosource
   _creditSound: {fileID: 8300000, guid: c242a485524676c40b41c62419b50ce9, type: 3}
-  _playSound: {fileID: 8300000, guid: c242a485524676c40b41c62419b50ce9, type: 3}
+  _levelSound: {fileID: 0}
   _quitSound: {fileID: 8300000, guid: c242a485524676c40b41c62419b50ce9, type: 3}
   _hoverSound: {fileID: 8300000, guid: 0eaf2c7153f05e742a565d0c5c6b2f3e, type: 3}
   _audioSourceReference: {fileID: 0}
@@ -1636,7 +1636,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovementPaddle
   _speedPaddle: 12
   _rigidbodyPaddle: {fileID: 331873225}
-  _recupBallSound: {fileID: 8300000, guid: 57f56b4e5e1d9bd409dc14eff623792d, type: 3}
+  _ballSound: {fileID: 8300000, guid: 0e61c9fa932ea5c499cebbfed462d903, type: 3}
   _audioSourceReference: {fileID: 331873227}
   _indicationPlayerInput: {fileID: 1943071411}
   _bouncyBallEffect: {fileID: 859374965}
@@ -23809,7 +23809,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScrolingBackground
   _scrollSpeed: 0.03
   _backgroundRenderer: {fileID: 1061419505}
-  _noiceSound: {fileID: 0}
+  _noiseSound: {fileID: 0}
   _audioSourceReference: {fileID: 0}
 --- !u!4 &1061419508
 Transform:
@@ -30464,7 +30464,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6442dc88742b3e842b2da5ceec6ec3dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpdateScorePlayerCombo
-  _scoreTextAdd: {fileID: 1740996250}
+  _addedScoreText: {fileID: 0}
   _currentComboText: {fileID: 2125644105}
 --- !u!1 &1756311381
 GameObject:
@@ -31207,9 +31207,8 @@ MonoBehaviour:
   _prefabBall: {fileID: 1873177368}
   _ballInitialPosition: {fileID: 1043471726}
   _lifeAnimator: {fileID: 1172704590}
-  _backgroundAnimator: {fileID: 0}
   _shakeCamera: {fileID: 210436605}
-  _particuleEffect: {fileID: 861842652}
+  _particleEffect: {fileID: 682025676}
   _loseBallSound: {fileID: 8300000, guid: ca73d233978a9604996cdd986a4eb3ff, type: 3}
   _shakingSound: {fileID: 8300000, guid: bfff277a5b8e0f6429b5a6b0fd1bbb58, type: 3}
   _audioSourceReference: {fileID: 1943600416}
@@ -47093,7 +47092,7 @@ PrefabInstance:
     - target: {fileID: 6330187117391637120, guid: cb19a816dc807ea41b6708de52244491, type: 3}
       propertyPath: _bigComboAnimator
       value: 
-      objectReference: {fileID: 349083629}
+      objectReference: {fileID: 349083631}
     - target: {fileID: 6330187117391637120, guid: cb19a816dc807ea41b6708de52244491, type: 3}
       propertyPath: _TextComboAnimation
       value: 
@@ -47101,7 +47100,7 @@ PrefabInstance:
     - target: {fileID: 6330187117391637120, guid: cb19a816dc807ea41b6708de52244491, type: 3}
       propertyPath: _littleComboAnimator
       value: 
-      objectReference: {fileID: 2050964315}
+      objectReference: {fileID: 2050964317}
     - target: {fileID: 6330187117391637120, guid: cb19a816dc807ea41b6708de52244491, type: 3}
       propertyPath: _brickSecondBlockSound
       value: 

@@ -50,16 +50,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ae4868a31f1bfd4d9edc7de6d1c196c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Brick
-  _stateSprite:
-  - {fileID: -13176285, guid: dc7fe0e81718da54b8a8834324df1fbc, type: 3}
-  - {fileID: -1388315069, guid: dc7fe0e81718da54b8a8834324df1fbc, type: 3}
-  - {fileID: -1388315069, guid: dc7fe0e81718da54b8a8834324df1fbc, type: 3}
+  _stateSprites: []
   _collider: {fileID: 5481432395220823950}
   _health: 1
   _score: 100
   _scoreText: {fileID: 0}
   _scoreAnimator: {fileID: 0}
-  _exploseAnimation: {fileID: 604136160322347583}
+  _explodeAnimation: {fileID: 604136160322347583}
   _particuleEffectDestroy: {fileID: 5625656997698171992}
   _spriteRenderer: {fileID: 6647872284846814758}
   _spriteRendererDurability: {fileID: 3934670749681156504}
@@ -68,9 +65,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 33da857fdb7bc8a439c42093ed86e0cb, type: 3}
   - {fileID: 10917, guid: 0000000000000000f000000000000000, type: 0}
   _scoringSound: {fileID: 8300000, guid: d7e4a3b13046e9f48907d5de1be3dd3e, type: 3}
-  _lightingSound: {fileID: 0}
-  _starSound: {fileID: 0}
-  _windSound: {fileID: 0}
+  _lightningSound: {fileID: 8300000, guid: 0eaf2c7153f05e742a565d0c5c6b2f3e, type: 3}
   _audioSourceReference: {fileID: 5439404639822625482}
 --- !u!212 &6647872284846814758
 SpriteRenderer:
