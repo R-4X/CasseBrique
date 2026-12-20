@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Ball : MonoBehaviour
 {
-    #region properties fields
+    #region Fields
     [Header("Metrics Ball")]
     [SerializeField] private float _speedBall = Mathf.Clamp(300f, 259f, 305f);
     [SerializeField] private Rigidbody2D _rbBall;
@@ -14,8 +14,8 @@ public class Ball : MonoBehaviour
     [Header("Animation")]
     [SerializeField] private GameObject _ballNewLife;
     [SerializeField] private Animator  _indicationPlayerInput;
-    [SerializeField] private GameObject  _bigComboAnimator;
-    [SerializeField] private GameObject  _littleComboAnimator;
+    [SerializeField] private Animator  _bigComboAnimator; 
+    [SerializeField] private Animator _littleComboAnimator;
 
 
     [Header("Sound")]
@@ -25,14 +25,17 @@ public class Ball : MonoBehaviour
     [SerializeField] private AudioClip _launchBallSound;
     [SerializeField] private AudioSource _audioSourceReference;
 
-    public Rigidbody2D RbBall { get => _rbBall; set => _rbBall = value; }
     private bool _isWaitingToReset = false;
     private bool _canPressSpace = false;
     private int _lastCombo = -1;
-    #endregion properties fields
+    #endregion Fields
+
+    #region Properties // [NORM] région séparée des champs
+    public Rigidbody2D RbBall { get => _rbBall; set => _rbBall = value; }
+    #endregion Properties
 
     #region Methods
-    #region movements and reset ball
+    #region Movements and Reset ball
     private void ResetBall()
     {
         _indicationPlayerInput.SetTrigger("PlayAnimation");
@@ -57,7 +60,6 @@ public class Ball : MonoBehaviour
         }
     }
 
-
     private void MovementBall()
     {
         Vector2 force = Vector2.zero;
@@ -65,30 +67,7 @@ public class Ball : MonoBehaviour
         force.y = -1f;
         this.RbBall.AddForce(force.normalized * this._speedBall);
     }
-    
-    private void StopActivationNiagara()
-    {
-        _ballNewLife.SetActive(false);
-    }
-
-    private void Awake()
-    {
-        this.RbBall = GetComponent<Rigidbody2D>();
-    }
-
-
-    private void AddSpeed(float speedAdd)
-    {
-        _speedBall += speedAdd;
-        _speedBall = Mathf.Clamp(_speedBall, 250f, 303f);
-        if (RbBall.linearVelocity != Vector2.zero)
-        {
-            RbBall.linearVelocity = RbBall.linearVelocity.normalized * (_speedBall * 0.03f);
-            // Note : On ajuste le ratio de la vélocité si votre jeu utilise des forces élevées, 
-            // ou vous pouvez appliquer une force directionnelle.
-        }
-    }
-
+ 
     private IEnumerator ResetBallRoutine()
     {
         _isWaitingToReset = true;
@@ -97,22 +76,15 @@ public class Ball : MonoBehaviour
     }
     #endregion movements and reset ball
 
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        Invoke(nameof(MovementBall),3.5f);
-        _audioSourceReference.PlayOneShot(_brickSecondBlockSound);
-        _bigComboAnimator.gameObject.SetActive(false);
-        _littleComboAnimator.gameObject.SetActive(false);
-    }
-
     #region Feedback
-    // Update is called once per frame
-    void Update()
+    private void StopActivationNiagara()
     {
-        
-        if (GameManager.Instance.BallLost ==true && !_isWaitingToReset)
+        _ballNewLife.SetActive(false);
+    }
+    private void Update()
+    {
+
+        if (GameManager.Instance.BallLost == true && !_isWaitingToReset)
         {
             StartCoroutine(ResetBallRoutine());
 
@@ -131,7 +103,7 @@ public class Ball : MonoBehaviour
             _speedBall = 280f;
             RbBall.linearVelocity = RbBall.linearVelocity.normalized * (_speedBall * 0.03f);
         }
-
+        #region Change Color Trail Renderer
         int currentCombo = GameManager.Instance.CurrentCombo;
         if (currentCombo != _lastCombo)
         {
@@ -211,7 +183,7 @@ public class Ball : MonoBehaviour
                 AddSpeed(25f);
             }
 
-            else if(currentCombo < 3)
+            else if (currentCombo < 3)
             {
                 _trailRenderer.colorGradient = new Gradient()
                 {
@@ -233,7 +205,31 @@ public class Ball : MonoBehaviour
                 _audioSourceReference.PlayOneShot(_brickBlockSound);
             }
         }
+        #endregion Change Color Trail Renderer
     }
     #endregion Feedback
+    private void AddSpeed(float speedAdd)
+    {
+        _speedBall += speedAdd;
+        _speedBall = Mathf.Clamp(_speedBall, 250f, 303f);
+        if (RbBall.linearVelocity != Vector2.zero)
+        {
+            RbBall.linearVelocity = RbBall.linearVelocity.normalized * (_speedBall * 0.03f);
+        }
+    }
+    #region Start Methods
+    private void Awake()
+    {
+        this.RbBall = GetComponent<Rigidbody2D>();
+    }
+   
+   private void Start()
+    {
+        Invoke(nameof(MovementBall),3.5f);
+        _audioSourceReference.PlayOneShot(_brickSecondBlockSound);
+        _bigComboAnimator.gameObject.SetActive(false);
+        _littleComboAnimator.gameObject.SetActive(false);
+    }
+    #endregion Start Methods
     #endregion Methods
 }

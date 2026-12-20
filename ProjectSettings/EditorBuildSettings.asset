@@ -27,7 +27,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Levels/SummerLevel.unity
     guid: fdf22beaee69b1443834cbf23ba80e48
   - enabled: 1
-    path: Assets/Scenes/Levels/AutomneLevel.unity
+    path: Assets/Scenes/Levels/AutumnLevel.unity
     guid: cb9817dbc9476a4478b43bcf65997186
   - enabled: 1
     path: Assets/Scenes/Levels/WinterLevel.unity

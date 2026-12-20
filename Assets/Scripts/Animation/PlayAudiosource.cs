@@ -1,24 +1,25 @@
 using UnityEngine;
 
-public class PlayAudiosource : MonoBehaviour
+public class PlayAudioSource : MonoBehaviour
 {
     #region properties fields
     [Header("Sound")]
     [SerializeField] private AudioClip _creditSound;
-    [SerializeField] private AudioClip _playSound;
+    [SerializeField] private AudioClip _levelSound;
     [SerializeField] private AudioClip _quitSound;
     [SerializeField] private AudioClip _hoverSound;
     [SerializeField] private AudioSource _audioSourceReference;
     #endregion properties fields
 
-    private void PlayCreditSound()
+    #region Methods
+    private void PlayCreditsSound()
     {
         _audioSourceReference.PlayOneShot(_creditSound);
     }
 
     private void PlayLevelSound()
     {
-        _audioSourceReference.PlayOneShot(_playSound);
+        _audioSourceReference.PlayOneShot(_levelSound);
     }
 
     private void PlayQuitSound()
@@ -26,8 +27,10 @@ public class PlayAudiosource : MonoBehaviour
         _audioSourceReference.PlayOneShot(_quitSound);
     }
 
-    private void HoverButoon()
+    private void HoverButton()
     {
         _audioSourceReference.PlayOneShot(_hoverSound);
     }
+
+    #endregion Methods
 }

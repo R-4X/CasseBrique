@@ -1,10 +1,9 @@
-using System.Runtime.CompilerServices;
-using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class DeathZoneBall: MonoBehaviour
 {
-    #region serialized fields
+    #region Fields
     //[SerializeField] private TMPro.TMP_Text _ballCountText;
     [SerializeField] private Rigidbody2D _rbBall;
     [SerializeField] private GameObject _prefabBall;
@@ -14,21 +13,21 @@ public class DeathZoneBall: MonoBehaviour
     [SerializeField] private Animator _lifeAnimator;
     [SerializeField] private Animator _backgroundAnimator;
     [SerializeField] private Animator _shakeCamera;
-    [SerializeField] private GameObject _particuleEffect;
+    [SerializeField] private GameObject _particleEffect;
     private MovementPaddle _movementPaddle;
 
     [Header("Sound")]
     [SerializeField] private AudioClip _loseBallSound;
     [SerializeField] private AudioClip _shakingSound;
     [SerializeField] private AudioSource _audioSourceReference;
-    #endregion serialized fields
+    #endregion Fields
 
 
     #region private attribut fields
     private float _delayToSpawnNewBall = 2f;
     private float _timer = 0f;
-    #endregion private attribut fields
     private bool _newBallSpawned = false;
+    #endregion private attribut fields
 
 
     #region Methods
@@ -52,7 +51,7 @@ public class DeathZoneBall: MonoBehaviour
     {
         _newBallSpawned = false;
     }
-
+    #region Collision
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.name =="Ball")
@@ -63,11 +62,8 @@ public class DeathZoneBall: MonoBehaviour
             _shakeCamera.SetTrigger("IsShaking");
             _audioSourceReference.PlayOneShot(_shakingSound,1f);
             Time.timeScale = 0.5f;
-            _particuleEffect.SetActive(true);
-
-            //shaking camera
+            _particleEffect.SetActive(true);
             GameManager.Instance.IsShaking = false;
-
             Invoke(nameof(DisableParticuleEffect), 3.5f);
 
             if (GameManager.Instance.CurrentLives <= 0)
@@ -83,10 +79,11 @@ public class DeathZoneBall: MonoBehaviour
             }
         }
     }
+    #endregion Collision
 
     private void DisableParticuleEffect()
     {
-        _particuleEffect.SetActive(false);
+        _particleEffect.SetActive(false);
     }
 
         // Update is called once per frame

@@ -1,14 +1,14 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using TMPro;
 
 public class UpdateUISelectionLevel : MonoBehaviour
 {
-
-    // UI MAJ needs
-    [SerializeField] private string[] _nameTextLevel;  // player name of level
+    #region Fields
+    [Header("Level Data")]
+    [SerializeField] private string[] _nameTextLevel;
     [SerializeField] private Sprite[] _spritesLevel;
-    // Reference to the UI Text and SpriteRenderer for updating the level name and sprite
     [SerializeField] private Button[] _imageSpriteLevel;
     [SerializeField] private TMPro.TMP_Text[] _textLevel;
 
@@ -16,11 +16,19 @@ public class UpdateUISelectionLevel : MonoBehaviour
     [SerializeField] private GameObject _animationWinter;
     [SerializeField] private GameObject _animationAutumn;
     [SerializeField] private GameObject _animationSummer;
+    #endregion Fields
 
 
+    #region Methods
+    #region Lifecycle
+    private void Start()
+    {
+        UpdateUI();
 
+    }
+    #endregion Lifecycle
 
-    // allow to MAJ the UI of the level name and sprite based on NEW LEVEL UNLOCK 
+    #region UI Update
     private void UpdateUI()
     {
         Debug.Log("Level1Unlock: " + LevelManager.Instance.Level1Unlock);
@@ -73,38 +81,29 @@ public class UpdateUISelectionLevel : MonoBehaviour
             LevelManager.Instance.LevelCanLoadLevel = true;
             _animationWinter.SetActive(true);
         }
+    }
+    #endregion UI Update
 
-        else if (LevelManager.Instance.Level1Unlock == true && LevelManager.Instance.Level2Unlock == true && LevelManager.Instance.Level3Unlock == true && LevelManager.Instance.Level4Unlock == true && LevelManager.Instance.Level5Unlock == true && LevelManager.Instance.Level6Unlock == false)
-        {
-            Debug.Log("All levels unlocked");
-        }
-        }
-
-
-
-    public void VerificationLevelButton()
+    #region Level Loading
+    public void ResetLevelLoadPermission()
     {
         LevelManager.Instance.LevelCanLoadLevel = false;
     }
 
     // Allow to references name of level in the button 
-    public void UpdateLevelUI(string name)
+    public void UpdateLevelUI(string levelName)
     {
-
         if (LevelManager.Instance.LevelCanLoadLevel)
         {
-            Debug.Log("Loading level: " + name);
+            Debug.Log("Loading level: " + levelName);
             GameManager.Instance.ResetGame();
             LevelManager.Instance.LevelCanLoadLevel = false;
-            SceneManager.LoadScene(name);
-        }
-        else
-        {
-            Debug.Log("Level is locked. Cannot load level: " + name);
+            SceneManager.LoadScene(levelName);
         }
         
     }
-
+    #endregion Level Loading
+    #region load Level by button
     public void LoadLevelSummer()
     {
         Debug.Log(LevelManager.Instance.LevelCanLoadLevel);
@@ -115,8 +114,6 @@ public class UpdateUISelectionLevel : MonoBehaviour
             LevelManager.Instance.LevelCanLoadLevel = false;
             SceneManager.LoadScene("SummerLevel"); 
         }
-        else
-            Debug.Log("No");
     }
 
     public void LoadLevelSpring()
@@ -129,8 +126,6 @@ public class UpdateUISelectionLevel : MonoBehaviour
             LevelManager.Instance.LevelCanLoadLevel = false;
             SceneManager.LoadScene("LevelTuto");
         }
-        else
-            Debug.Log("No");
     }
 
     public void LoadLevelFall()
@@ -141,10 +136,8 @@ public class UpdateUISelectionLevel : MonoBehaviour
         {
             GameManager.Instance.ResetGame();
             LevelManager.Instance.LevelCanLoadLevel = false;
-            SceneManager.LoadScene("AutomneLevel");
+            SceneManager.LoadScene("AutumnLevel");
         }
-        else
-            Debug.Log("No");
     }
 
     public void LoadLevelWinter()
@@ -157,16 +150,7 @@ public class UpdateUISelectionLevel : MonoBehaviour
             LevelManager.Instance.LevelCanLoadLevel = false;
             SceneManager.LoadScene("WinterLevel");
         }
-        else
-            Debug.Log("No");
     }
-
-    private void Start()
-    {
-        UpdateUI();
-       
-    }
-    private void Update()
-    {
-    }
+    #endregion load Level by button
+    #endregion Methods
 }

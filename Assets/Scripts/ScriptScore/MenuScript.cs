@@ -3,42 +3,41 @@ using UnityEngine.SceneManagement;
 
 public class MenuScript : MonoBehaviour
 {
-    public void UpdateLevelUI()
+    #region Methods
+    public void OpenSelectedLevel()  //string nameLevel
     {
-        SceneManager.LoadScene("SelectLevelMenu");
+        string currentSceneName = "LevelTuto";
+        SceneManager.LoadScene(currentSceneName);
     }
 
-    public void SelectedLevel()  //string nameLevel
+    public void OpenControlLevel()
     {
-        SceneManager.LoadScene("LevelTuto");
+        string currentSceneName = "ControlMenu";
+        SceneManager.LoadScene(currentSceneName);
     }
 
-    public void ControlLevel()
+    public void OpenSelectionLevel()
     {
-        SceneManager.LoadScene("ControlMenu");
+        GameManager.Instance.ResetGame(); 
+        string currentSceneName = "SelectLevelMenu";
+        SceneManager.LoadScene(currentSceneName);
     }
 
-    public void GoSelectionLevel()
+    public void OpenMainMenu()
     {
         GameManager.Instance.ResetGame();
-        SceneManager.LoadScene("SelectLevelMenu");
+        string currentSceneName ="MainMenu";
+        SceneManager.LoadScene(currentSceneName);
     }
 
-    public void GoMainMenu()
+    public void OpenExternalLink(string url)
     {
-        GameManager.Instance.ResetGame();
-        SceneManager.LoadScene("MainMenu");
-    }
-
-    public void LinkExterne(string nameLink)
-    {
-        Application.OpenURL(nameLink);
+        Application.OpenURL(url);
     }
 
     public void QuitGame()
     {
         Application.Quit();
     }
-
-
+    #endregion Methods
 }

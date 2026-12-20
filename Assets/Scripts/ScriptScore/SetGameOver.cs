@@ -2,9 +2,12 @@ using UnityEngine;
 
 public class SetGameOver : MonoBehaviour
 {
+    #region Fields
+    [Header("UI to Update")]
     [SerializeField] private TMPro.TMP_Text _currentScorePlayer;
+    #endregion Fields
 
-
+    #region Methods 
     private void Start()
     {
         SetScore();
@@ -12,6 +15,7 @@ public class SetGameOver : MonoBehaviour
 
     private void SetScore()
     {
-        _currentScorePlayer.text = GameManager.Instance.CurentScore.ToString();
+        _currentScorePlayer.text = GameManager.Instance.CurrentScore.ToString();
     }
+    #endregion Methods 
 }

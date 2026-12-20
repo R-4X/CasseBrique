@@ -5,13 +5,12 @@ using UnityEngine.UIElements;
 public class ShackingCamera : MonoBehaviour
 {
     // inspiration : https://www.youtube.com/watch?v=-KjlKXTRAT4
-
+    #region Fields
     private static ShackingCamera _instance;
+    [SerializeField] private float _duration = 0.5f;
+    #endregion Fields
 
-
-    [SerializeField] public float _duration = 0.5f;
-
-
+    #region Methods
     private void Update()
     {
         if (GameManager.Instance.IsShaking == false)
@@ -41,4 +40,5 @@ public class ShackingCamera : MonoBehaviour
         }
         transform.position = originalPosition;
     }
+    #endregion Methods
 }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class MovementPaddle : MonoBehaviour
 {
-    #region attributes
+    #region Attributes
     [Header("Metrics")]
     [SerializeField] private float _speedPaddle = 5f;
     [SerializeField] private Rigidbody2D _rigidbodyPaddle = null;
@@ -10,7 +10,7 @@ public class MovementPaddle : MonoBehaviour
     private float _maxBounceAngle = 75f;
 
     [Header("Sound")]
-    [SerializeField] private AudioClip _recupBallSound;
+    [SerializeField] private AudioClip _ballSound;
     [SerializeField] private AudioSource _audioSourceReference;
 
     [Header("Animation")]
@@ -19,11 +19,16 @@ public class MovementPaddle : MonoBehaviour
     [SerializeField] private Animator _rightMovementEffect;
     [SerializeField] private Animator _leftMovementEffect;
     [SerializeField] private Animator _ballPaddleEffect;
+    #endregion Attributes
+
+
+    #region Properties
     public Vector2 LastVectorPaddleMovement { get => _lastVectorPaddleMovement; set => _lastVectorPaddleMovement = value; }
-    #endregion attributes
+    #endregion Properties
 
 
     #region Methods
+    #region Debug
     // Vérification of composants 
     private void Awake()
     {
@@ -37,7 +42,9 @@ public class MovementPaddle : MonoBehaviour
             _audioSourceReference = GetComponent<AudioSource>();
         }
     }
+    #endregion Debug
 
+    #region Movement
     private void Movement()
     {
         if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.Q))
@@ -72,6 +79,9 @@ public class MovementPaddle : MonoBehaviour
     {
         _bouncyBallEffect.gameObject.SetActive(false);
     }
+    #endregion Movement
+
+    #region Collision
     private void OnCollisionEnter2D(Collision2D collision)
     {
         // tuto : https://www.youtube.com/watch?v=RYG8UExRkhA&t=2649s
@@ -87,16 +97,16 @@ public class MovementPaddle : MonoBehaviour
         }
         
 
-        _audioSourceReference.PlayOneShot(_recupBallSound);
+        _audioSourceReference.PlayOneShot(_ballSound);
         Ball ball = collision.gameObject.GetComponent<Ball>();
         if (ball != null)
         {
             Debug.Log("Collision with ball");
-            Vector3 paddlePossition = this.transform.position;
+            Vector3 paddlePosition = this.transform.position;
             Vector2 contactPoint = collision.GetContact(0).point;
 
             // look all on paddle position in % left and right or middle
-            float offset = paddlePossition.x - contactPoint.x;
+            float offset = paddlePosition.x - contactPoint.x;
             float widthPaddle = collision.otherCollider.bounds.size.x / 2;
 
 
@@ -109,8 +119,9 @@ public class MovementPaddle : MonoBehaviour
             ball.RbBall.linearVelocity = rotation * Vector2.up * ball.RbBall.linearVelocity.magnitude;
         }
     }
+    #endregion Collision
 
-
+    #region Lifecycle
     private void Start()
     {
         // verifications of compossant for the singleton camera shake for other levels
@@ -125,7 +136,7 @@ public class MovementPaddle : MonoBehaviour
         }
     }
   
-        void Update()
+    private void Update()
     {
         Movement();
         if (GameManager.Instance.BallLost == true)
@@ -133,5 +144,6 @@ public class MovementPaddle : MonoBehaviour
             ResetPaddle();
         }
     }
+    #endregion Lifecycle
     #endregion Methods
 }
