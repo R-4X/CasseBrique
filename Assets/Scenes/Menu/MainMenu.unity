@@ -928,7 +928,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudiosource
   _creditSound: {fileID: 8300000, guid: 93f119834071d7f45b2e0c90ddcdbc36, type: 3}
-  _levelSound: {fileID: 0}
+  _levelSound: {fileID: 8300000, guid: 93f119834071d7f45b2e0c90ddcdbc36, type: 3}
   _quitSound: {fileID: 8300000, guid: 93f119834071d7f45b2e0c90ddcdbc36, type: 3}
   _hoverSound: {fileID: 8300000, guid: cc1a38726cdd2a446a6494a106435b2a, type: 3}
   _audioSourceReference: {fileID: 585942681}

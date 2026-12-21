@@ -313,6 +313,18 @@ PrefabInstance:
       propertyPath: '_stateSprite.Array.data[2]'
       value: 
       objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[0]'
+      value: 
+      objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1990166542, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[2]'
+      value: 
+      objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
     - target: {fileID: 5481432395220823950, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
       value: 3.24
@@ -436,6 +448,18 @@ PrefabInstance:
       objectReference: {fileID: 1990166542, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: '_stateSprite.Array.data[2]'
+      value: 
+      objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[0]'
+      value: 
+      objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1990166542, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[2]'
       value: 
       objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
     - target: {fileID: 5481432395220823950, guid: 952bf17f40cfde7498027968b1023563, type: 3}
@@ -1130,6 +1154,18 @@ PrefabInstance:
       objectReference: {fileID: 1990166542, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: '_stateSprite.Array.data[2]'
+      value: 
+      objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[0]'
+      value: 
+      objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1990166542, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[2]'
       value: 
       objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
     - target: {fileID: 5481432395220823950, guid: 952bf17f40cfde7498027968b1023563, type: 3}
@@ -2526,6 +2562,18 @@ PrefabInstance:
       propertyPath: '_stateSprite.Array.data[2]'
       value: 
       objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[0]'
+      value: 
+      objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1990166542, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[2]'
+      value: 
+      objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
     - target: {fileID: 5481432395220823950, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
       value: 3.24
@@ -2649,6 +2697,18 @@ PrefabInstance:
       objectReference: {fileID: 1990166542, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: '_stateSprite.Array.data[2]'
+      value: 
+      objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[0]'
+      value: 
+      objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1990166542, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[2]'
       value: 
       objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
     - target: {fileID: 5439404639822625482, guid: 952bf17f40cfde7498027968b1023563, type: 3}
@@ -13321,6 +13381,18 @@ PrefabInstance:
       objectReference: {fileID: 1990166542, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: '_stateSprite.Array.data[2]'
+      value: 
+      objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[0]'
+      value: 
+      objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1990166542, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[2]'
       value: 
       objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
     - target: {fileID: 5481432395220823950, guid: 952bf17f40cfde7498027968b1023563, type: 3}
@@ -30124,6 +30196,18 @@ PrefabInstance:
       propertyPath: '_stateSprite.Array.data[2]'
       value: 
       objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[0]'
+      value: 
+      objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1990166542, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[2]'
+      value: 
+      objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
     - target: {fileID: 5481432395220823950, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
       value: 3.24
@@ -30464,7 +30548,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6442dc88742b3e842b2da5ceec6ec3dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpdateScorePlayerCombo
-  _addedScoreText: {fileID: 0}
+  _addedScoreText: {fileID: 1740996250}
   _currentComboText: {fileID: 2125644105}
 --- !u!1 &1756311381
 GameObject:
@@ -47419,6 +47503,18 @@ PrefabInstance:
       objectReference: {fileID: 1990166542, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
     - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
       propertyPath: '_stateSprite.Array.data[2]'
+      value: 
+      objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[0]'
+      value: 
+      objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1990166542, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
+    - target: {fileID: 5061585515804620002, guid: 952bf17f40cfde7498027968b1023563, type: 3}
+      propertyPath: '_stateSprites.Array.data[2]'
       value: 
       objectReference: {fileID: -1599396584, guid: 900904fd971ab0441931192e3ca68d00, type: 3}
     - target: {fileID: 5481432395220823950, guid: 952bf17f40cfde7498027968b1023563, type: 3}
